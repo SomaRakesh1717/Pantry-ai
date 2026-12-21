@@ -1,0 +1,63 @@
+services:
+  database:
+    image: pgvector/pgvector:pg17
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: pantryai
+      POSTGRES_USER: pantryai
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+    volumes:
+      - pantryai-postgres:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U pantryai -d pantryai"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+    networks: [private]
+  app:
+    build: .
+    restart: unless-stopped
+    environment:
+      DATABASE_URL: postgresql+psycopg://pantryai:${POSTGRES_PASSWORD}@database:5432/pantryai
+      APP_SECRET: ${APP_SECRET:?Set APP_SECRET in .env}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      GEMINI_MODEL: ${GEMINI_MODEL:-gemini-3.5-flash-lite}
+      APP_ORIGINS: ${APP_ORIGINS:-http://localhost:8000}
+      SECURE_COOKIES: ${SECURE_COOKIES:-false}
+      APP_ENV: production
+    depends_on:
+      database:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:${APP_PORT:-8000}:8000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/health', timeout=3)"]
+      interval: 20s
+      timeout: 5s
+      retries: 3
+    networks: [private, outbound]
+  backup:
+    image: prodrigestivill/postgres-backup-local:17
+    restart: unless-stopped
+    environment:
+      POSTGRES_HOST: database
+      POSTGRES_DB: pantryai
+      POSTGRES_USER: pantryai
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      SCHEDULE: "@daily"
+      BACKUP_KEEP_DAYS: 14
+      BACKUP_KEEP_WEEKS: 8
+      BACKUP_KEEP_MONTHS: 6
+    volumes:
+      - pantryai-backups:/backups
+    depends_on:
+      database:
+        condition: service_healthy
+    networks: [private]
+networks:
+  outbound: {}
+  private:
+    internal: true
+volumes:
+  pantryai-postgres:
+  pantryai-backups:

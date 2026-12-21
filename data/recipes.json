@@ -1,0 +1,2516 @@
+[
+  {
+    "id": 1,
+    "name": "Chicken Biryani",
+    "cuisine": "Hyderabadi",
+    "category": "Rice",
+    "description": "Fragrant basmati rice layered with spiced chicken, herbs, saffron and fried onions.",
+    "prepMinutes": 75,
+    "servings": 4,
+    "diet": [],
+    "image": "assets/recipe_chicken_biryani.jpg",
+    "ingredients": [
+      {
+        "name": "chicken",
+        "quantity": "700 g"
+      },
+      {
+        "name": "basmati rice",
+        "quantity": "2 cups"
+      },
+      {
+        "name": "onion",
+        "quantity": "3"
+      },
+      {
+        "name": "yogurt",
+        "quantity": "1 cup"
+      },
+      {
+        "name": "ginger garlic paste",
+        "quantity": "2 tbsp"
+      },
+      {
+        "name": "biryani masala",
+        "quantity": "2 tbsp"
+      },
+      {
+        "name": "mint",
+        "quantity": "1 bunch"
+      },
+      {
+        "name": "cilantro",
+        "quantity": "1 bunch"
+      },
+      {
+        "name": "saffron",
+        "quantity": "a pinch"
+      }
+    ],
+    "steps": [
+      "Marinate chicken with yogurt, ginger garlic paste and biryani masala for 30 minutes.",
+      "Parboil soaked basmati rice with whole spices and salt.",
+      "Brown sliced onions; cook marinated chicken until nearly tender.",
+      "Layer rice over chicken with herbs, onions and saffron milk. Cover and dum-cook on low for 20 minutes."
+    ]
+  },
+  {
+    "id": 2,
+    "name": "Veg Biryani",
+    "cuisine": "Indian",
+    "category": "Rice",
+    "description": "Aromatic one-pot basmati biryani with seasonal vegetables, mint and warming spices.",
+    "prepMinutes": 55,
+    "servings": 4,
+    "diet": [
+      "vegetarian"
+    ],
+    "image": "assets/recipe_veg_biryani.jpg",
+    "ingredients": [
+      {
+        "name": "basmati rice",
+        "quantity": "2 cups"
+      },
+      {
+        "name": "mixed vegetables",
+        "quantity": "3 cups"
+      },
+      {
+        "name": "onion",
+        "quantity": "2"
+      },
+      {
+        "name": "yogurt",
+        "quantity": "1/2 cup"
+      },
+      {
+        "name": "ginger garlic paste",
+        "quantity": "1 tbsp"
+      },
+      {
+        "name": "biryani masala",
+        "quantity": "1 tbsp"
+      },
+      {
+        "name": "mint",
+        "quantity": "1/2 bunch"
+      },
+      {
+        "name": "cilantro",
+        "quantity": "1/2 bunch"
+      }
+    ],
+    "steps": [
+      "Rinse and soak basmati rice for 20 minutes.",
+      "Saute onions until golden, then add ginger garlic paste and vegetables.",
+      "Stir in yogurt and biryani masala; add rice and measured water.",
+      "Cover and cook on low until the rice is fluffy. Rest before serving."
+    ]
+  },
+  {
+    "id": 3,
+    "name": "Noodles",
+    "cuisine": "Indo-Chinese",
+    "category": "Noodles",
+    "description": "Quick stir-fried noodles with crunchy vegetables, soy and Indian chilli masala.",
+    "prepMinutes": 25,
+    "servings": 3,
+    "diet": [
+      "vegetarian"
+    ],
+    "image": "assets/recipe_noodles.jpg",
+    "ingredients": [
+      {
+        "name": "noodles",
+        "quantity": "250 g"
+      },
+      {
+        "name": "cabbage",
+        "quantity": "1 cup"
+      },
+      {
+        "name": "carrot",
+        "quantity": "1"
+      },
+      {
+        "name": "capsicum",
+        "quantity": "1"
+      },
+      {
+        "name": "spring onion",
+        "quantity": "3"
+      },
+      {
+        "name": "soy sauce",
+        "quantity": "1 tbsp"
+      },
+      {
+        "name": "green chilli",
+        "quantity": "1"
+      }
+    ],
+    "steps": [
+      "Boil noodles until just tender, drain and toss with a little oil.",
+      "Stir-fry sliced vegetables and chilli over high heat until crisp-tender.",
+      "Add noodles, soy sauce, pepper and a pinch of garam masala; toss well.",
+      "Top with spring onion and serve hot."
+    ]
+  },
+  {
+    "id": 4,
+    "name": "Spinach Curry (Palak Curry)",
+    "cuisine": "North Indian",
+    "category": "Curry",
+    "description": "Comforting spinach curry with garlic, tomato and a gentle roasted spice tempering.",
+    "prepMinutes": 35,
+    "servings": 4,
+    "diet": [
+      "vegan",
+      "vegetarian",
+      "gluten-free"
+    ],
+    "image": "assets/recipe_spinach_curry_palak_curry.jpg",
+    "ingredients": [
+      {
+        "name": "spinach",
+        "quantity": "500 g"
+      },
+      {
+        "name": "onion",
+        "quantity": "1"
+      },
+      {
+        "name": "tomato",
+        "quantity": "2"
+      },
+      {
+        "name": "garlic",
+        "quantity": "5 cloves"
+      },
+      {
+        "name": "cumin",
+        "quantity": "1 tsp"
+      },
+      {
+        "name": "turmeric",
+        "quantity": "1/2 tsp"
+      },
+      {
+        "name": "oil",
+        "quantity": "1 tbsp"
+      }
+    ],
+    "steps": [
+      "Blanch spinach briefly and blend coarsely.",
+      "Temper cumin in oil; saute onion and garlic until soft.",
+      "Add tomato, turmeric and chilli; cook until jammy.",
+      "Stir in spinach and simmer for 8 minutes. Adjust salt and serve with rice or roti."
+    ]
+  },
+  {
+    "id": 5,
+    "name": "Veg Curry",
+    "cuisine": "North Indian",
+    "category": "Curry",
+    "description": "Everyday mixed vegetable curry simmered in a homestyle tomato and spice gravy.",
+    "prepMinutes": 40,
+    "servings": 4,
+    "diet": [
+      "vegan",
+      "vegetarian",
+      "gluten-free"
+    ],
+    "image": "assets/recipe_veg_curry.jpg",
+    "ingredients": [
+      {
+        "name": "potato",
+        "quantity": "2"
+      },
+      {
+        "name": "carrot",
+        "quantity": "1"
+      },
+      {
+        "name": "peas",
+        "quantity": "1 cup"
+      },
+      {
+        "name": "cauliflower",
+        "quantity": "1 cup"
+      },
+      {
+        "name": "onion",
+        "quantity": "1"
+      },
+      {
+        "name": "tomato",
+        "quantity": "2"
+      },
+      {
+        "name": "ginger garlic paste",
+        "quantity": "1 tbsp"
+      },
+      {
+        "name": "garam masala",
+        "quantity": "1 tsp"
+      }
+    ],
+    "steps": [
+      "Saute onion with ginger garlic paste until golden.",
+      "Add tomatoes, turmeric and coriander powder; cook to a thick masala.",
+      "Add chopped vegetables and water, cover and simmer until tender.",
+      "Finish with garam masala and cilantro."
+    ]
+  },
+  {
+    "id": 6,
+    "name": "Vadapav",
+    "cuisine": "Mumbai",
+    "category": "Street Food",
+    "description": "Mumbai's iconic spiced potato fritter in a soft pav roll with chutneys.",
+    "prepMinutes": 50,
+    "servings": 4,
+    "diet": [
+      "vegetarian"
+    ],
+    "image": "assets/recipe_vadapav.jpg",
+    "ingredients": [
+      {
+        "name": "potato",
+        "quantity": "4"
+      },
+      {
+        "name": "pav",
+        "quantity": "8"
+      },
+      {
+        "name": "gram flour",
+        "quantity": "1 cup"
+      },
+      {
+        "name": "garlic",
+        "quantity": "5 cloves"
+      },
+      {
+        "name": "green chilli",
+        "quantity": "2"
+      },
+      {
+        "name": "mustard seeds",
+        "quantity": "1 tsp"
+      },
+      {
+        "name": "turmeric",
+        "quantity": "1/2 tsp"
+      },
+      {
+        "name": "tamarind chutney",
+        "quantity": "4 tbsp"
+      }
+    ],
+    "steps": [
+      "Mash boiled potatoes with turmeric, chilli, garlic and salt.",
+      "Temper mustard seeds in oil and stir into the potato mixture; shape into balls.",
+      "Make a gram flour batter, dip each ball and fry until golden.",
+      "Toast pav, spread chutneys and tuck in a hot vada."
+    ]
+  },
+  {
+    "id": 7,
+    "name": "Pav Bhaji",
+    "cuisine": "Mumbai",
+    "category": "Street Food",
+    "description": "Buttery mashed vegetable bhaji served with toasted pav, onion and lemon.",
+    "prepMinutes": 45,
+    "servings": 4,
+    "diet": [
+      "vegetarian"
+    ],
+    "image": "assets/recipe_pav_bhaji.jpg",
+    "ingredients": [
+      {
+        "name": "potato",
+        "quantity": "3"
+      },
+      {
+        "name": "cauliflower",
+        "quantity": "1 cup"
+      },
+      {
+        "name": "peas",
+        "quantity": "1 cup"
+      },
+      {
+        "name": "capsicum",
+        "quantity": "1"
+      },
+      {
+        "name": "tomato",
+        "quantity": "3"
+      },
+      {
+        "name": "onion",
+        "quantity": "2"
+      },
+      {
+        "name": "pav bhaji masala",
+        "quantity": "2 tbsp"
+      },
+      {
+        "name": "pav",
+        "quantity": "8"
+      },
+      {
+        "name": "butter",
+        "quantity": "3 tbsp"
+      }
+    ],
+    "steps": [
+      "Pressure-cook potato, cauliflower and peas until soft; mash coarsely.",
+      "Saute onion and capsicum in butter, then add tomatoes and pav bhaji masala.",
+      "Add mashed vegetables and simmer, mashing until thick and glossy.",
+      "Toast pav with butter and serve with onion, cilantro and lemon."
+    ]
+  },
+  {
+    "id": 8,
+    "name": "Pani Puri",
+    "cuisine": "Indian Street Food",
+    "category": "Street Food",
+    "description": "Crisp puris filled with potato and chickpeas, served with tangy spiced mint water.",
+    "prepMinutes": 35,
+    "servings": 4,
+    "diet": [
+      "vegan",
+      "vegetarian"
+    ],
+    "image": "assets/recipe_pani_puri.jpg",
+    "ingredients": [
+      {
+        "name": "pani puri shells",
+        "quantity": "24"
+      },
+      {
+        "name": "potato",
+        "quantity": "2"
+      },
+      {
+        "name": "chickpeas",
+        "quantity": "1 cup"
+      },
+      {
+        "name": "mint",
+        "quantity": "1 bunch"
+      },
+      {
+        "name": "cilantro",
+        "quantity": "1/2 bunch"
+      },
+      {
+        "name": "tamarind",
+        "quantity": "2 tbsp"
+      },
+      {
+        "name": "chaat masala",
+        "quantity": "1 tsp"
+      },
+      {
+        "name": "green chilli",
+        "quantity": "1"
+      }
+    ],
+    "steps": [
+      "Blend mint, cilantro, chilli, tamarind, cumin and chilled water into pani.",
+      "Season the pani with chaat masala and salt; chill well.",
+      "Mix boiled potato and chickpeas with a little chaat masala.",
+      "Crack each puri, fill with potato mixture, dip in pani and eat immediately."
+    ]
+  },
+  {
+    "id": 9,
+    "name": "Chicken Curry",
+    "cuisine": "North Indian",
+    "category": "Curry",
+    "description": "Classic homestyle chicken curry in a deeply flavoured onion tomato gravy.",
+    "prepMinutes": 55,
+    "servings": 4,
+    "diet": [],
+    "image": "assets/recipe_chicken_curry.jpg",
+    "ingredients": [
+      {
+        "name": "chicken",
+        "quantity": "700 g"
+      },
+      {
+        "name": "onion",
+        "quantity": "2"
+      },
+      {
+        "name": "tomato",
+        "quantity": "2"
+      },
+      {
+        "name": "yogurt",
+        "quantity": "1/2 cup"
+      },
+      {
+        "name": "ginger garlic paste",
+        "quantity": "2 tbsp"
+      },
+      {
+        "name": "turmeric",
+        "quantity": "1/2 tsp"
+      },
+      {
+        "name": "coriander powder",
+        "quantity": "2 tsp"
+      },
+      {
+        "name": "garam masala",
+        "quantity": "1 tsp"
+      }
+    ],
+    "steps": [
+      "Brown onions in oil, then add ginger garlic paste.",
+      "Add tomatoes and ground spices; cook until the oil separates.",
+      "Add chicken and yogurt, stir to coat, then add water and cover.",
+      "Simmer until chicken is cooked through. Finish with garam masala and cilantro."
+    ]
+  },
+  {
+    "id": 10,
+    "name": "Mutton Curry",
+    "cuisine": "Indian",
+    "category": "Curry",
+    "description": "Slow-cooked mutton curry with browned onions and robust whole-spice aromas.",
+    "prepMinutes": 100,
+    "servings": 4,
+    "diet": [],
+    "image": "assets/recipe_mutton_curry.jpg",
+    "ingredients": [
+      {
+        "name": "mutton",
+        "quantity": "750 g"
+      },
+      {
+        "name": "onion",
+        "quantity": "3"
+      },
+      {
+        "name": "tomato",
+        "quantity": "2"
+      },
+      {
+        "name": "yogurt",
+        "quantity": "1/2 cup"
+      },
+      {
+        "name": "ginger garlic paste",
+        "quantity": "2 tbsp"
+      },
+      {
+        "name": "coriander powder",
+        "quantity": "2 tsp"
+      },
+      {
+        "name": "red chilli powder",
+        "quantity": "1 tsp"
+      },
+      {
+        "name": "garam masala",
+        "quantity": "1 tsp"
+      }
+    ],
+    "steps": [
+      "Marinate mutton in yogurt, ginger garlic paste and spices for 30 minutes.",
+      "Brown onions deeply in a heavy pot.",
+      "Add mutton and tomatoes; saute until well coated with masala.",
+      "Add water, cover and simmer or pressure-cook until fork-tender. Finish with garam masala."
+    ]
+  },
+  {
+    "id": 11,
+    "name": "Potato Curry (Aloo Curry)",
+    "cuisine": "Indian",
+    "category": "Curry",
+    "description": "Simple, tangy potato curry with tomato, cumin and everyday Indian spices.",
+    "prepMinutes": 30,
+    "servings": 4,
+    "diet": [
+      "vegan",
+      "vegetarian",
+      "gluten-free"
+    ],
+    "image": "assets/recipe_potato_curry_aloo_curry.jpg",
+    "ingredients": [
+      {
+        "name": "potato",
+        "quantity": "4"
+      },
+      {
+        "name": "tomato",
+        "quantity": "2"
+      },
+      {
+        "name": "onion",
+        "quantity": "1"
+      },
+      {
+        "name": "cumin",
+        "quantity": "1 tsp"
+      },
+      {
+        "name": "turmeric",
+        "quantity": "1/2 tsp"
+      },
+      {
+        "name": "coriander powder",
+        "quantity": "1 tsp"
+      },
+      {
+        "name": "cilantro",
+        "quantity": "2 tbsp"
+      }
+    ],
+    "steps": [
+      "Temper cumin in oil and saute onion until soft.",
+      "Add chopped tomatoes, turmeric and coriander; cook until saucy.",
+      "Add cubed potatoes and water, then simmer covered until tender.",
+      "Season to taste and finish with cilantro."
+    ]
+  },
+  {
+    "id": 12,
+    "name": "Paneer Fry (Panner Fry)",
+    "cuisine": "Indian",
+    "category": "Paneer",
+    "description": "Golden pan-fried paneer tossed with onion, capsicum and a punchy masala coating.",
+    "prepMinutes": 25,
+    "servings": 3,
+    "diet": [
+      "vegetarian",
+      "gluten-free"
+    ],
+    "image": "assets/recipe_paneer_fry_panner_fry.jpg",
+    "ingredients": [
+      {
+        "name": "paneer",
+        "quantity": "250 g"
+      },
+      {
+        "name": "onion",
+        "quantity": "1"
+      },
+      {
+        "name": "capsicum",
+        "quantity": "1"
+      },
+      {
+        "name": "ginger garlic paste",
+        "quantity": "1 tsp"
+      },
+      {
+        "name": "garam masala",
+        "quantity": "1 tsp"
+      },
+      {
+        "name": "turmeric",
+        "quantity": "1/4 tsp"
+      },
+      {
+        "name": "lemon",
+        "quantity": "1/2"
+      }
+    ],
+    "steps": [
+      "Pat paneer dry and cut into cubes.",
+      "Pan-sear paneer in a little oil until golden on two sides; set aside.",
+      "Stir-fry onion and capsicum with ginger garlic paste and spices.",
+      "Toss paneer through the masala and finish with lemon."
+    ]
+  },
+  {
+    "id": 13,
+    "name": "Paneer Curry",
+    "cuisine": "North Indian",
+    "category": "Paneer",
+    "description": "Soft paneer cubes simmered in a creamy tomato, onion and warming spice gravy.",
+    "prepMinutes": 40,
+    "servings": 4,
+    "diet": [
+      "vegetarian",
+      "gluten-free"
+    ],
+    "image": "assets/recipe_paneer_curry.jpg",
+    "ingredients": [
+      {
+        "name": "paneer",
+        "quantity": "300 g"
+      },
+      {
+        "name": "onion",
+        "quantity": "2"
+      },
+      {
+        "name": "tomato",
+        "quantity": "3"
+      },
+      {
+        "name": "cashews",
+        "quantity": "12"
+      },
+      {
+        "name": "ginger garlic paste",
+        "quantity": "1 tbsp"
+      },
+      {
+        "name": "garam masala",
+        "quantity": "1 tsp"
+      },
+      {
+        "name": "cream",
+        "quantity": "1/4 cup"
+      }
+    ],
+    "steps": [
+      "Soak cashews in warm water, then blend with tomatoes until smooth.",
+      "Saute onion and ginger garlic paste; add the tomato-cashew puree.",
+      "Simmer with spices until thick and glossy.",
+      "Add paneer and cream; warm gently without boiling hard."
+    ]
+  },
+  {
+    "id": 14,
+    "name": "Samosa",
+    "cuisine": "North Indian",
+    "category": "Snack",
+    "description": "Flaky triangular pastries filled with spiced potato and peas.",
+    "prepMinutes": 70,
+    "servings": 8,
+    "diet": [
+      "vegetarian"
+    ],
+    "image": "assets/recipe_samosa.jpg",
+    "ingredients": [
+      {
+        "name": "all-purpose flour",
+        "quantity": "2 cups"
+      },
+      {
+        "name": "potato",
+        "quantity": "3"
+      },
+      {
+        "name": "peas",
+        "quantity": "1/2 cup"
+      },
+      {
+        "name": "cumin",
+        "quantity": "1 tsp"
+      },
+      {
+        "name": "green chilli",
+        "quantity": "1"
+      },
+      {
+        "name": "ginger",
+        "quantity": "1 tsp"
+      },
+      {
+        "name": "amchur",
+        "quantity": "1/2 tsp"
+      }
+    ],
+    "steps": [
+      "Rub oil and salt into flour, add water gradually and rest the firm dough.",
+      "Boil and crumble potatoes; mix with peas, ginger, chilli and spices.",
+      "Roll dough, cut rounds, fold into cones and fill with potato mixture.",
+      "Seal well and fry on medium-low heat until crisp and golden."
+    ]
+  },
+  {
+    "id": 15,
+    "name": "Chole (Punjabi Chickpea Curry)",
+    "cuisine": "Punjabi",
+    "category": "Curry",
+    "description": "Tangy chickpeas simmered with tea-darkened whole spices and Punjabi masala.",
+    "prepMinutes": 55,
+    "servings": 4,
+    "diet": [
+      "vegan",
+      "vegetarian",
+      "gluten-free"
+    ],
+    "image": "assets/recipe_chole_punjabi_chickpea_curry.jpg",
+    "ingredients": [
+      {
+        "name": "chickpeas",
+        "quantity": "2 cups cooked"
+      },
+      {
+        "name": "onion",
+        "quantity": "2"
+      },
+      {
+        "name": "tomato",
+        "quantity": "2"
+      },
+      {
+        "name": "ginger",
+        "quantity": "1 tbsp"
+      },
+      {
+        "name": "chole masala",
+        "quantity": "2 tbsp"
+      },
+      {
+        "name": "cumin",
+        "quantity": "1 tsp"
+      },
+      {
+        "name": "amchur",
+        "quantity": "1 tsp"
+      }
+    ],
+    "steps": [
+      "Soak dried chickpeas overnight and cook until tender, or use cooked chickpeas.",
+      "Saute cumin, onion and ginger until browned.",
+      "Add tomatoes and chole masala; cook until thick.",
+      "Add chickpeas with some cooking liquid and simmer. Finish with amchur."
+    ]
+  },
+  {
+    "id": 16,
+    "name": "Rajma Masala",
+    "cuisine": "Punjabi",
+    "category": "Curry",
+    "description": "Kidney beans slow-simmered in a comforting onion tomato masala.",
+    "prepMinutes": 70,
+    "servings": 4,
+    "diet": [
+      "vegan",
+      "vegetarian",
+      "gluten-free"
+    ],
+    "image": "assets/recipe_rajma_masala.jpg",
+    "ingredients": [
+      {
+        "name": "kidney beans",
+        "quantity": "2 cups cooked"
+      },
+      {
+        "name": "onion",
+        "quantity": "2"
+      },
+      {
+        "name": "tomato",
+        "quantity": "3"
+      },
+      {
+        "name": "ginger garlic paste",
+        "quantity": "1 tbsp"
+      },
+      {
+        "name": "cumin",
+        "quantity": "1 tsp"
+      },
+      {
+        "name": "garam masala",
+        "quantity": "1 tsp"
+      },
+      {
+        "name": "butter",
+        "quantity": "1 tbsp"
+      }
+    ],
+    "steps": [
+      "Soak and pressure-cook kidney beans until creamy-soft.",
+      "Temper cumin and cook onion with ginger garlic paste until golden.",
+      "Add tomatoes and spices; simmer into a smooth masala.",
+      "Add beans and cooking liquid, mash a few beans, and simmer 20 minutes."
+    ]
+  },
+  {
+    "id": 17,
+    "name": "Dal Tadka",
+    "cuisine": "North Indian",
+    "category": "Lentils",
+    "description": "Yellow lentils finished with sizzling cumin, garlic and red chilli tadka.",
+    "prepMinutes": 40,
+    "servings": 4,
+    "diet": [
+      "vegetarian",
+      "gluten-free"
+    ],
+    "image": "assets/recipe_dal_tadka.jpg",
+    "ingredients": [
+      {
+        "name": "toor dal",
+        "quantity": "1 cup"
+      },
+      {
+        "name": "onion",
+        "quantity": "1"
+      },
+      {
+        "name": "tomato",
+        "quantity": "1"
+      },
+      {
+        "name": "garlic",
+        "quantity": "5 cloves"
+      },
+      {
+        "name": "cumin",
+        "quantity": "1 tsp"
+      },
+      {
+        "name": "turmeric",
+        "quantity": "1/2 tsp"
+      },
+      {
+        "name": "red chilli",
+        "quantity": "2"
+      }
+    ],
+    "steps": [
+      "Rinse lentils and pressure-cook with turmeric until soft.",
+      "Saute onion and tomato; stir into the cooked dal with water and salt.",
+      "Heat ghee, crackle cumin, garlic and dried chilli until aromatic.",
+      "Pour tadka over dal and serve with rice or roti."
+    ]
+  },
+  {
+    "id": 18,
+    "name": "Masoor Dal",
+    "cuisine": "Indian",
+    "category": "Lentils",
+    "description": "Everyday red lentils cooked soft with turmeric, tomato and a cumin tempering.",
+    "prepMinutes": 30,
+    "servings": 4,
+    "diet": [
+      "vegan",
+      "vegetarian",
+      "gluten-free"
+    ],
+    "image": "assets/recipe_masoor_dal.jpg",
+    "ingredients": [
+      {
+        "name": "red lentils",
+        "quantity": "1 cup"
+      },
+      {
+        "name": "tomato",
+        "quantity": "1"
+      },
+      {
+        "name": "onion",
+        "quantity": "1"
+      },
+      {
+        "name": "turmeric",
+        "quantity": "1/2 tsp"
+      },
+      {
+        "name": "cumin",
+        "quantity": "1 tsp"
+      },
+      {
+        "name": "garlic",
+        "quantity": "3 cloves"
+      }
+    ],
+    "steps": [
+      "Rinse red lentils until the water runs mostly clear.",
+      "Simmer lentils with tomato, turmeric and water until soft.",
+      "Temper cumin, garlic and onion in oil until fragrant.",
+      "Stir the tempering into the lentils and season with salt and lemon."
+    ]
+  },
+  {
+    "id": 19,
+    "name": "Palak Paneer",
+    "cuisine": "North Indian",
+    "category": "Paneer",
+    "description": "Paneer cubes in a silky spinach gravy scented with garlic and garam masala.",
+    "prepMinutes": 40,
+    "servings": 4,
+    "diet": [
+      "vegetarian",
+      "gluten-free"
+    ],
+    "image": "assets/recipe_palak_paneer.jpg",
+    "ingredients": [
+      {
+        "name": "spinach",
+        "quantity": "500 g"
+      },
+      {
+        "name": "paneer",
+        "quantity": "250 g"
+      },
+      {
+        "name": "onion",
+        "quantity": "1"
+      },
+      {
+        "name": "tomato",
+        "quantity": "1"
+      },
+      {
+        "name": "garlic",
+        "quantity": "4 cloves"
+      },
+      {
+        "name": "cream",
+        "quantity": "2 tbsp"
+      },
+      {
+        "name": "garam masala",
+        "quantity": "1/2 tsp"
+      }
+    ],
+    "steps": [
+      "Blanch spinach and blend with a little water.",
+      "Saute onion, garlic and tomato with spices until soft.",
+      "Add spinach puree and simmer gently for 8 minutes.",
+      "Fold in paneer and cream; warm through and serve."
+    ]
+  },
+  {
+    "id": 20,
+    "name": "Aloo Gobi",
+    "cuisine": "Punjabi",
+    "category": "Dry Curry",
+    "description": "Potato and cauliflower cooked until tender with turmeric, cumin and amchur.",
+    "prepMinutes": 40,
+    "servings": 4,
+    "diet": [
+      "vegan",
+      "vegetarian",
+      "gluten-free"
+    ],
+    "image": "assets/recipe_aloo_gobi.jpg",
+    "ingredients": [
+      {
+        "name": "potato",
+        "quantity": "2"
+      },
+      {
+        "name": "cauliflower",
+        "quantity": "1 medium"
+      },
+      {
+        "name": "tomato",
+        "quantity": "1"
+      },
+      {
+        "name": "cumin",
+        "quantity": "1 tsp"
+      },
+      {
+        "name": "turmeric",
+        "quantity": "1/2 tsp"
+      },
+      {
+        "name": "ginger",
+        "quantity": "1 tsp"
+      },
+      {
+        "name": "amchur",
+        "quantity": "1/2 tsp"
+      }
+    ],
+    "steps": [
+      "Cut potato and cauliflower into similar-sized pieces.",
+      "Temper cumin, add ginger and the vegetables, then sprinkle with spices.",
+      "Cover and cook on low, stirring occasionally, until tender.",
+      "Add tomato near the end and finish with amchur and cilantro."
+    ]
+  },
+  {
+    "id": 21,
+    "name": "Bhindi Masala",
+    "cuisine": "North Indian",
+    "category": "Dry Curry",
+    "description": "Okra stir-fried with onion and a tangy dry spice masala.",
+    "prepMinutes": 35,
+    "servings": 4,
+    "diet": [
+      "vegan",
+      "vegetarian",
+      "gluten-free"
+    ],
+    "image": "assets/recipe_bhindi_masala.jpg",
+    "ingredients": [
+      {
+        "name": "okra",
+        "quantity": "500 g"
+      },
+      {
+        "name": "onion",
+        "quantity": "1"
+      },
+      {
+        "name": "tomato",
+        "quantity": "1"
+      },
+      {
+        "name": "cumin",
+        "quantity": "1 tsp"
+      },
+      {
+        "name": "coriander powder",
+        "quantity": "1 tsp"
+      },
+      {
+        "name": "amchur",
+        "quantity": "1/2 tsp"
+      }
+    ],
+    "steps": [
+      "Wash okra and dry completely; slice into pieces.",
+      "Pan-fry okra in batches until the sticky texture reduces; remove.",
+      "Cook cumin, onion, tomato and dry spices until soft.",
+      "Return okra to the pan and toss gently until coated and tender."
+    ]
+  },
+  {
+    "id": 22,
+    "name": "Baingan Bharta",
+    "cuisine": "Punjabi",
+    "category": "Curry",
+    "description": "Smoky roasted eggplant mashed with tomato, onion and fresh cilantro.",
+    "prepMinutes": 50,
+    "servings": 4,
+    "diet": [
+      "vegan",
+      "vegetarian",
+      "gluten-free"
+    ],
+    "image": "assets/recipe_baingan_bharta.jpg",
+    "ingredients": [
+      {
+        "name": "eggplant",
+        "quantity": "2 large"
+      },
+      {
+        "name": "onion",
+        "quantity": "1"
+      },
+      {
+        "name": "tomato",
+        "quantity": "2"
+      },
+      {
+        "name": "green chilli",
+        "quantity": "1"
+      },
+      {
+        "name": "ginger",
+        "quantity": "1 tsp"
+      },
+      {
+        "name": "cumin",
+        "quantity": "1 tsp"
+      },
+      {
+        "name": "cilantro",
+        "quantity": "2 tbsp"
+      }
+    ],
+    "steps": [
+      "Roast eggplant over a flame or in a hot oven until collapsed and smoky.",
+      "Cool, peel and mash the flesh.",
+      "Temper cumin and saute onion, ginger, chilli and tomato.",
+      "Stir in eggplant and cook until thick; finish with cilantro."
+    ]
+  },
+  {
+    "id": 23,
+    "name": "Kadai Paneer",
+    "cuisine": "North Indian",
+    "category": "Paneer",
+    "description": "Paneer and capsicum tossed in a freshly ground coriander chilli kadai masala.",
+    "prepMinutes": 35,
+    "servings": 4,
+    "diet": [
+      "vegetarian",
+      "gluten-free"
+    ],
+    "image": "assets/recipe_kadai_paneer.jpg",
+    "ingredients": [
+      {
+        "name": "paneer",
+        "quantity": "300 g"
+      },
+      {
+        "name": "capsicum",
+        "quantity": "2"
+      },
+      {
+        "name": "tomato",
+        "quantity": "3"
+      },
+      {
+        "name": "onion",
+        "quantity": "1"
+      },
+      {
+        "name": "coriander seeds",
+        "quantity": "2 tbsp"
+      },
+      {
+        "name": "dried red chilli",
+        "quantity": "3"
+      },
+      {
+        "name": "ginger",
+        "quantity": "1 tbsp"
+      }
+    ],
+    "steps": [
+      "Crush coriander seeds and dried chillies coarsely.",
+      "Saute onion and ginger; add tomatoes and half the kadai masala.",
+      "Add capsicum and cook until just tender.",
+      "Toss through paneer and remaining masala; serve while hot."
+    ]
+  },
+  {
+    "id": 24,
+    "name": "Matar Paneer",
+    "cuisine": "North Indian",
+    "category": "Paneer",
+    "description": "Green peas and paneer simmered in a lightly spiced tomato gravy.",
+    "prepMinutes": 35,
+    "servings": 4,
+    "diet": [
+      "vegetarian",
+      "gluten-free"
+    ],
+    "image": "assets/recipe_matar_paneer.jpg",
+    "ingredients": [
+      {
+        "name": "paneer",
+        "quantity": "250 g"
+      },
+      {
+        "name": "peas",
+        "quantity": "1 cup"
+      },
+      {
+        "name": "tomato",
+        "quantity": "3"
+      },
+      {
+        "name": "onion",
+        "quantity": "1"
+      },
+      {
+        "name": "ginger garlic paste",
+        "quantity": "1 tbsp"
+      },
+      {
+        "name": "cumin",
+        "quantity": "1 tsp"
+      },
+      {
+        "name": "cream",
+        "quantity": "2 tbsp"
+      }
+    ],
+    "steps": [
+      "Blend tomatoes into a puree and cube the paneer.",
+      "Temper cumin; cook onion and ginger garlic paste until golden.",
+      "Add tomato puree and spices; simmer until thick.",
+      "Add peas and water, cook tender, then fold in paneer and cream."
+    ]
+  },
+  {
+    "id": 25,
+    "name": "Malai Kofta",
+    "cuisine": "North Indian",
+    "category": "Curry",
+    "description": "Soft paneer potato dumplings served in a smooth, gently spiced cashew gravy.",
+    "prepMinutes": 70,
+    "servings": 4,
+    "diet": [
+      "vegetarian"
+    ],
+    "image": "assets/recipe_malai_kofta.jpg",
+    "ingredients": [
+      {
+        "name": "paneer",
+        "quantity": "200 g"
+      },
+      {
+        "name": "potato",
+        "quantity": "2"
+      },
+      {
+        "name": "cornflour",
+        "quantity": "2 tbsp"
+      },
+      {
+        "name": "onion",
+        "quantity": "1"
+      },
+      {
+        "name": "tomato",
+        "quantity": "3"
+      },
+      {
+        "name": "cashews",
+        "quantity": "15"
+      },
+      {
+        "name": "cream",
+        "quantity": "1/4 cup"
+      }
+    ],
+    "steps": [
+      "Mash paneer and boiled potato with cornflour; shape into balls.",
+      "Fry kofta until golden and drain.",
+      "Cook onion, tomato and cashews with spices; blend until smooth.",
+      "Simmer gravy, add cream, and place kofta in the sauce just before serving."
+    ]
+  },
+  {
+    "id": 26,
+    "name": "Egg Curry",
+    "cuisine": "Bengali",
+    "category": "Curry",
+    "description": "Boiled eggs in a warming onion tomato gravy with Bengali-inspired spices.",
+    "prepMinutes": 35,
+    "servings": 4,
+    "diet": [
+      "gluten-free"
+    ],
+    "image": "assets/recipe_egg_curry.jpg",
+    "ingredients": [
+      {
+        "name": "eggs",
+        "quantity": "6"
+      },
+      {
+        "name": "potato",
+        "quantity": "2"
+      },
+      {
+        "name": "onion",
+        "quantity": "2"
+      },
+      {
+        "name": "tomato",
+        "quantity": "2"
+      },
+      {
+        "name": "ginger garlic paste",
+        "quantity": "1 tbsp"
+      },
+      {
+        "name": "turmeric",
+        "quantity": "1/2 tsp"
+      },
+      {
+        "name": "garam masala",
+        "quantity": "1 tsp"
+      }
+    ],
+    "steps": [
+      "Boil and peel eggs; lightly score and sear with turmeric.",
+      "Brown onion and cook with ginger garlic paste and tomatoes.",
+      "Add spices, potato and water; simmer until potato is tender.",
+      "Add eggs and simmer a few minutes to coat in the gravy."
+    ]
+  },
+  {
+    "id": 27,
+    "name": "Fish Curry",
+    "cuisine": "Bengali",
+    "category": "Seafood",
+    "description": "Tender fish simmered in a light mustard and turmeric tomato curry.",
+    "prepMinutes": 35,
+    "servings": 4,
+    "diet": [
+      "gluten-free"
+    ],
+    "image": "assets/recipe_fish_curry.jpg",
+    "ingredients": [
+      {
+        "name": "fish",
+        "quantity": "600 g"
+      },
+      {
+        "name": "mustard seeds",
+        "quantity": "1 tbsp"
+      },
+      {
+        "name": "tomato",
+        "quantity": "1"
+      },
+      {
+        "name": "turmeric",
+        "quantity": "1 tsp"
+      },
+      {
+        "name": "green chilli",
+        "quantity": "2"
+      },
+      {
+        "name": "mustard oil",
+        "quantity": "2 tbsp"
+      },
+      {
+        "name": "onion",
+        "quantity": "1"
+      }
+    ],
+    "steps": [
+      "Season fish with salt and turmeric; briefly sear and set aside.",
+      "Grind mustard seeds with chilli and a little water into a paste.",
+      "Cook onion and tomato, then stir in mustard paste and water.",
+      "Add fish and simmer gently until just cooked. Avoid vigorous stirring."
+    ]
+  },
+  {
+    "id": 28,
+    "name": "Prawn Masala",
+    "cuisine": "Coastal Indian",
+    "category": "Seafood",
+    "description": "Juicy prawns quickly cooked in a coconut, tomato and chilli masala.",
+    "prepMinutes": 30,
+    "servings": 4,
+    "diet": [
+      "gluten-free"
+    ],
+    "image": "assets/recipe_prawn_masala.jpg",
+    "ingredients": [
+      {
+        "name": "prawns",
+        "quantity": "500 g"
+      },
+      {
+        "name": "onion",
+        "quantity": "1"
+      },
+      {
+        "name": "tomato",
+        "quantity": "2"
+      },
+      {
+        "name": "coconut milk",
+        "quantity": "1/2 cup"
+      },
+      {
+        "name": "ginger garlic paste",
+        "quantity": "1 tbsp"
+      },
+      {
+        "name": "red chilli powder",
+        "quantity": "1 tsp"
+      },
+      {
+        "name": "curry leaves",
+        "quantity": "10"
+      }
+    ],
+    "steps": [
+      "Clean and season prawns with turmeric and salt.",
+      "Sizzle curry leaves; saute onion and ginger garlic paste.",
+      "Add tomato and chilli powder; cook into a thick masala.",
+      "Add coconut milk and prawns, cooking just until prawns turn opaque."
+    ]
+  },
+  {
+    "id": 29,
+    "name": "Lemon Rice",
+    "cuisine": "South Indian",
+    "category": "Rice",
+    "description": "Bright South Indian rice with lemon, mustard seeds, peanuts and curry leaves.",
+    "prepMinutes": 20,
+    "servings": 3,
+    "diet": [
+      "vegan",
+      "vegetarian",
+      "gluten-free"
+    ],
+    "image": "assets/recipe_lemon_rice.jpg",
+    "ingredients": [
+      {
+        "name": "cooked rice",
+        "quantity": "3 cups"
+      },
+      {
+        "name": "lemon",
+        "quantity": "1"
+      },
+      {
+        "name": "mustard seeds",
+        "quantity": "1 tsp"
+      },
+      {
+        "name": "peanuts",
+        "quantity": "1/4 cup"
+      },
+      {
+        "name": "curry leaves",
+        "quantity": "10"
+      },
+      {
+        "name": "turmeric",
+        "quantity": "1/4 tsp"
+      },
+      {
+        "name": "green chilli",
+        "quantity": "1"
+      }
+    ],
+    "steps": [
+      "Spread cooked rice to cool so the grains stay separate.",
+      "Temper mustard seeds, peanuts, chilli and curry leaves in oil.",
+      "Add turmeric, turn off heat and squeeze in lemon juice.",
+      "Fold the tempering through rice and season with salt."
+    ]
+  },
+  {
+    "id": 30,
+    "name": "Vegetable Pulao",
+    "cuisine": "North Indian",
+    "category": "Rice",
+    "description": "One-pot basmati pulao with vegetables, whole spices and fluffy separate grains.",
+    "prepMinutes": 35,
+    "servings": 4,
+    "diet": [
+      "vegan",
+      "vegetarian",
+      "gluten-free"
+    ],
+    "image": "assets/recipe_vegetable_pulao.jpg",
+    "ingredients": [
+      {
+        "name": "basmati rice",
+        "quantity": "2 cups"
+      },
+      {
+        "name": "mixed vegetables",
+        "quantity": "2 cups"
+      },
+      {
+        "name": "onion",
+        "quantity": "1"
+      },
+      {
+        "name": "cumin",
+        "quantity": "1 tsp"
+      },
+      {
+        "name": "bay leaf",
+        "quantity": "1"
+      },
+      {
+        "name": "cardamom",
+        "quantity": "3"
+      },
+      {
+        "name": "peas",
+        "quantity": "1/2 cup"
+      }
+    ],
+    "steps": [
+      "Rinse rice and soak for 15 minutes.",
+      "Fry whole spices and onion in oil until aromatic.",
+      "Add vegetables and drained rice; stir gently.",
+      "Add measured water and salt, cover and cook until fluffy."
+    ]
+  },
+  {
+    "id": 31,
+    "name": "Poha",
+    "cuisine": "Maharashtrian",
+    "category": "Breakfast",
+    "description": "Light flattened rice tossed with onion, peanuts, curry leaves and lemon.",
+    "prepMinutes": 20,
+    "servings": 3,
+    "diet": [
+      "vegan",
+      "vegetarian",
+      "gluten-free"
+    ],
+    "image": "assets/recipe_poha.jpg",
+    "ingredients": [
+      {
+        "name": "flattened rice",
+        "quantity": "2 cups"
+      },
+      {
+        "name": "onion",
+        "quantity": "1"
+      },
+      {
+        "name": "peanuts",
+        "quantity": "1/4 cup"
+      },
+      {
+        "name": "mustard seeds",
+        "quantity": "1 tsp"
+      },
+      {
+        "name": "curry leaves",
+        "quantity": "8"
+      },
+      {
+        "name": "turmeric",
+        "quantity": "1/4 tsp"
+      },
+      {
+        "name": "lemon",
+        "quantity": "1/2"
+      }
+    ],
+    "steps": [
+      "Rinse poha briefly and let it soften in a colander.",
+      "Toast peanuts, then temper mustard seeds and curry leaves.",
+      "Saute onion with turmeric; fold in poha and salt.",
+      "Steam covered for 3 minutes and finish with lemon."
+    ]
+  },
+  {
+    "id": 32,
+    "name": "Upma",
+    "cuisine": "South Indian",
+    "category": "Breakfast",
+    "description": "Savoury semolina porridge with vegetables, mustard seeds and curry leaves.",
+    "prepMinutes": 25,
+    "servings": 3,
+    "diet": [
+      "vegan",
+      "vegetarian"
+    ],
+    "image": "assets/recipe_upma.jpg",
+    "ingredients": [
+      {
+        "name": "semolina",
+        "quantity": "1 cup"
+      },
+      {
+        "name": "onion",
+        "quantity": "1"
+      },
+      {
+        "name": "carrot",
+        "quantity": "1"
+      },
+      {
+        "name": "peas",
+        "quantity": "1/2 cup"
+      },
+      {
+        "name": "mustard seeds",
+        "quantity": "1 tsp"
+      },
+      {
+        "name": "curry leaves",
+        "quantity": "8"
+      },
+      {
+        "name": "green chilli",
+        "quantity": "1"
+      }
+    ],
+    "steps": [
+      "Dry-roast semolina until fragrant; set aside.",
+      "Temper mustard seeds, chilli and curry leaves; saute onion and vegetables.",
+      "Add 2.5 cups hot water and salt; bring to a boil.",
+      "Rain in semolina while stirring, cover and cook until fluffy."
+    ]
+  },
+  {
+    "id": 33,
+    "name": "Masala Dosa",
+    "cuisine": "South Indian",
+    "category": "Breakfast",
+    "description": "Crisp fermented rice-lentil crepe filled with turmeric potato masala.",
+    "prepMinutes": 45,
+    "servings": 4,
+    "diet": [
+      "vegan",
+      "vegetarian",
+      "gluten-free"
+    ],
+    "image": "assets/recipe_masala_dosa.jpg",
+    "ingredients": [
+      {
+        "name": "dosa batter",
+        "quantity": "4 cups"
+      },
+      {
+        "name": "potato",
+        "quantity": "4"
+      },
+      {
+        "name": "onion",
+        "quantity": "1"
+      },
+      {
+        "name": "mustard seeds",
+        "quantity": "1 tsp"
+      },
+      {
+        "name": "curry leaves",
+        "quantity": "10"
+      },
+      {
+        "name": "turmeric",
+        "quantity": "1/2 tsp"
+      },
+      {
+        "name": "green chilli",
+        "quantity": "1"
+      }
+    ],
+    "steps": [
+      "Boil and crumble potatoes.",
+      "Temper mustard seeds and curry leaves; saute onion, chilli and turmeric.",
+      "Fold in potatoes with salt and a splash of water.",
+      "Spread dosa batter thinly on a hot griddle, crisp with oil, add filling and fold."
+    ]
+  },
+  {
+    "id": 34,
+    "name": "Idli Sambar",
+    "cuisine": "South Indian",
+    "category": "Breakfast",
+    "description": "Steamed fermented rice cakes served with vegetable and lentil sambar.",
+    "prepMinutes": 50,
+    "servings": 4,
+    "diet": [
+      "vegan",
+      "vegetarian",
+      "gluten-free"
+    ],
+    "image": "assets/recipe_idli_sambar.jpg",
+    "ingredients": [
+      {
+        "name": "idli batter",
+        "quantity": "4 cups"
+      },
+      {
+        "name": "toor dal",
+        "quantity": "1 cup"
+      },
+      {
+        "name": "drumstick",
+        "quantity": "1"
+      },
+      {
+        "name": "carrot",
+        "quantity": "1"
+      },
+      {
+        "name": "tomato",
+        "quantity": "1"
+      },
+      {
+        "name": "tamarind",
+        "quantity": "1 tbsp"
+      },
+      {
+        "name": "sambar powder",
+        "quantity": "2 tbsp"
+      }
+    ],
+    "steps": [
+      "Steam idli batter in greased moulds until springy.",
+      "Cook toor dal until soft and mash lightly.",
+      "Simmer vegetables with tamarind water and sambar powder until tender.",
+      "Add dal, adjust consistency and simmer; serve with hot idlis."
+    ]
+  },
+  {
+    "id": 35,
+    "name": "Chana Masala",
+    "cuisine": "North Indian",
+    "category": "Curry",
+    "description": "Chickpeas coated in a punchy tomato masala with ginger and amchur.",
+    "prepMinutes": 40,
+    "servings": 4,
+    "diet": [
+      "vegan",
+      "vegetarian",
+      "gluten-free"
+    ],
+    "image": "assets/recipe_chana_masala.jpg",
+    "ingredients": [
+      {
+        "name": "chickpeas",
+        "quantity": "2 cups cooked"
+      },
+      {
+        "name": "tomato",
+        "quantity": "3"
+      },
+      {
+        "name": "onion",
+        "quantity": "1"
+      },
+      {
+        "name": "ginger",
+        "quantity": "1 tbsp"
+      },
+      {
+        "name": "cumin",
+        "quantity": "1 tsp"
+      },
+      {
+        "name": "coriander powder",
+        "quantity": "2 tsp"
+      },
+      {
+        "name": "amchur",
+        "quantity": "1 tsp"
+      }
+    ],
+    "steps": [
+      "Cook chickpeas until tender or drain canned chickpeas.",
+      "Saute cumin, onion and ginger until fragrant.",
+      "Add tomatoes and spices; cook until reduced and glossy.",
+      "Add chickpeas with a little water and simmer for 15 minutes."
+    ]
+  },
+  {
+    "id": 36,
+    "name": "Kadhi Pakora",
+    "cuisine": "Punjabi",
+    "category": "Curry",
+    "description": "Tangy yogurt and gram flour kadhi with onion fritters and a chilli tempering.",
+    "prepMinutes": 60,
+    "servings": 4,
+    "diet": [
+      "vegetarian",
+      "gluten-free"
+    ],
+    "image": "assets/recipe_kadhi_pakora.jpg",
+    "ingredients": [
+      {
+        "name": "yogurt",
+        "quantity": "2 cups"
+      },
+      {
+        "name": "gram flour",
+        "quantity": "1/2 cup"
+      },
+      {
+        "name": "onion",
+        "quantity": "2"
+      },
+      {
+        "name": "fenugreek seeds",
+        "quantity": "1/4 tsp"
+      },
+      {
+        "name": "turmeric",
+        "quantity": "1/2 tsp"
+      },
+      {
+        "name": "red chilli",
+        "quantity": "2"
+      },
+      {
+        "name": "cumin",
+        "quantity": "1 tsp"
+      }
+    ],
+    "steps": [
+      "Whisk yogurt, gram flour, turmeric and water until smooth.",
+      "Simmer the mixture gently, stirring, until thick and tangy.",
+      "Mix sliced onion with gram flour and fry small pakoras until golden.",
+      "Add pakoras to kadhi and pour over a cumin chilli tempering."
+    ]
+  },
+  {
+    "id": 37,
+    "name": "Gobi Manchurian",
+    "cuisine": "Indo-Chinese",
+    "category": "Snack",
+    "description": "Crisp cauliflower florets tossed in a glossy ginger garlic chilli sauce.",
+    "prepMinutes": 45,
+    "servings": 4,
+    "diet": [
+      "vegan",
+      "vegetarian"
+    ],
+    "image": "assets/recipe_gobi_manchurian.jpg",
+    "ingredients": [
+      {
+        "name": "cauliflower",
+        "quantity": "1 medium"
+      },
+      {
+        "name": "cornflour",
+        "quantity": "1/2 cup"
+      },
+      {
+        "name": "all-purpose flour",
+        "quantity": "1/4 cup"
+      },
+      {
+        "name": "soy sauce",
+        "quantity": "2 tbsp"
+      },
+      {
+        "name": "tomato ketchup",
+        "quantity": "1 tbsp"
+      },
+      {
+        "name": "ginger",
+        "quantity": "1 tbsp"
+      },
+      {
+        "name": "garlic",
+        "quantity": "5 cloves"
+      }
+    ],
+    "steps": [
+      "Blanch cauliflower briefly and pat dry.",
+      "Coat florets in flour, cornflour, salt and water; fry until crisp.",
+      "Stir-fry ginger, garlic and chilli; add soy and ketchup.",
+      "Toss cauliflower in sauce just before serving so it stays crisp."
+    ]
+  },
+  {
+    "id": 38,
+    "name": "Hakka Noodles",
+    "cuisine": "Indo-Chinese",
+    "category": "Noodles",
+    "description": "Street-style wok-tossed noodles with shredded vegetables and savoury sauces.",
+    "prepMinutes": 25,
+    "servings": 3,
+    "diet": [
+      "vegetarian"
+    ],
+    "image": "assets/recipe_hakka_noodles.jpg",
+    "ingredients": [
+      {
+        "name": "noodles",
+        "quantity": "250 g"
+      },
+      {
+        "name": "cabbage",
+        "quantity": "1 cup"
+      },
+      {
+        "name": "carrot",
+        "quantity": "1"
+      },
+      {
+        "name": "capsicum",
+        "quantity": "1"
+      },
+      {
+        "name": "spring onion",
+        "quantity": "3"
+      },
+      {
+        "name": "soy sauce",
+        "quantity": "1 tbsp"
+      },
+      {
+        "name": "vinegar",
+        "quantity": "1 tsp"
+      }
+    ],
+    "steps": [
+      "Boil noodles until al dente, rinse cool and toss with oil.",
+      "Heat a wok until very hot; stir-fry vegetables quickly.",
+      "Add noodles, soy sauce and vinegar and toss over high heat.",
+      "Garnish with spring onion and serve immediately."
+    ]
+  },
+  {
+    "id": 39,
+    "name": "Chicken Tikka Masala",
+    "cuisine": "North Indian",
+    "category": "Curry",
+    "description": "Yogurt-spiced chicken pieces simmered in a creamy tomato tikka masala sauce.",
+    "prepMinutes": 65,
+    "servings": 4,
+    "diet": [],
+    "image": "assets/recipe_chicken_tikka_masala.jpg",
+    "ingredients": [
+      {
+        "name": "chicken",
+        "quantity": "700 g"
+      },
+      {
+        "name": "yogurt",
+        "quantity": "1 cup"
+      },
+      {
+        "name": "tomato",
+        "quantity": "4"
+      },
+      {
+        "name": "onion",
+        "quantity": "1"
+      },
+      {
+        "name": "ginger garlic paste",
+        "quantity": "2 tbsp"
+      },
+      {
+        "name": "garam masala",
+        "quantity": "2 tsp"
+      },
+      {
+        "name": "cream",
+        "quantity": "1/3 cup"
+      }
+    ],
+    "steps": [
+      "Marinate chicken in yogurt, ginger garlic paste and spices for 30 minutes.",
+      "Grill or pan-sear chicken until lightly charred and cooked through.",
+      "Cook onion and tomato with spices; blend or mash into a smooth sauce.",
+      "Add cream and chicken, simmer briefly and serve."
+    ]
+  },
+  {
+    "id": 40,
+    "name": "Keema Matar",
+    "cuisine": "North Indian",
+    "category": "Curry",
+    "description": "Minced meat and peas cooked with ginger, tomato and fragrant whole spices.",
+    "prepMinutes": 45,
+    "servings": 4,
+    "diet": [],
+    "image": "assets/recipe_keema_matar.jpg",
+    "ingredients": [
+      {
+        "name": "minced meat",
+        "quantity": "500 g"
+      },
+      {
+        "name": "peas",
+        "quantity": "1 cup"
+      },
+      {
+        "name": "onion",
+        "quantity": "2"
+      },
+      {
+        "name": "tomato",
+        "quantity": "2"
+      },
+      {
+        "name": "ginger garlic paste",
+        "quantity": "1 tbsp"
+      },
+      {
+        "name": "cumin",
+        "quantity": "1 tsp"
+      },
+      {
+        "name": "garam masala",
+        "quantity": "1 tsp"
+      }
+    ],
+    "steps": [
+      "Brown onion with cumin and ginger garlic paste.",
+      "Add minced meat and cook, breaking up lumps, until no longer pink.",
+      "Stir in tomato and spices; cover and cook until the meat is tender.",
+      "Add peas and simmer until soft; finish with garam masala."
+    ]
+  },
+  {
+    "id": 41,
+    "name": "Chicken Korma",
+    "cuisine": "Mughlai",
+    "category": "Curry",
+    "description": "Mild chicken korma enriched with yogurt, browned onions and ground nuts.",
+    "prepMinutes": 60,
+    "servings": 4,
+    "diet": [],
+    "image": "assets/recipe_chicken_korma.jpg",
+    "ingredients": [
+      {
+        "name": "chicken",
+        "quantity": "700 g"
+      },
+      {
+        "name": "onion",
+        "quantity": "3"
+      },
+      {
+        "name": "yogurt",
+        "quantity": "1 cup"
+      },
+      {
+        "name": "cashews",
+        "quantity": "12"
+      },
+      {
+        "name": "ginger garlic paste",
+        "quantity": "1 tbsp"
+      },
+      {
+        "name": "cardamom",
+        "quantity": "4"
+      },
+      {
+        "name": "cream",
+        "quantity": "2 tbsp"
+      }
+    ],
+    "steps": [
+      "Fry sliced onions until deep golden; reserve some and blend the rest with cashews.",
+      "Brown chicken with whole cardamom and ginger garlic paste.",
+      "Lower heat and stir in whisked yogurt and onion-nut paste.",
+      "Cover and cook until chicken is tender; finish with cream."
+    ]
+  },
+  {
+    "id": 42,
+    "name": "Amritsari Chole Kulche",
+    "cuisine": "Punjabi",
+    "category": "Street Food",
+    "description": "Spicy tangy chickpeas served alongside soft leavened kulcha flatbreads.",
+    "prepMinutes": 60,
+    "servings": 4,
+    "diet": [
+      "vegetarian"
+    ],
+    "image": "assets/recipe_amritsari_chole_kulche.jpg",
+    "ingredients": [
+      {
+        "name": "chickpeas",
+        "quantity": "2 cups cooked"
+      },
+      {
+        "name": "onion",
+        "quantity": "1"
+      },
+      {
+        "name": "tomato",
+        "quantity": "2"
+      },
+      {
+        "name": "chole masala",
+        "quantity": "2 tbsp"
+      },
+      {
+        "name": "amchur",
+        "quantity": "1 tsp"
+      },
+      {
+        "name": "kulcha",
+        "quantity": "4"
+      },
+      {
+        "name": "cilantro",
+        "quantity": "2 tbsp"
+      }
+    ],
+    "steps": [
+      "Cook soaked chickpeas until tender.",
+      "Saute onion and tomato with chole masala until thick.",
+      "Add chickpeas and cooking liquid; simmer and season with amchur.",
+      "Warm kulcha on a skillet and serve with chickpeas, onion and cilantro."
+    ]
+  },
+  {
+    "id": 43,
+    "name": "Dhokla",
+    "cuisine": "Gujarati",
+    "category": "Snack",
+    "description": "Steamed, airy gram flour cake with a sweet-tangy mustard seed tempering.",
+    "prepMinutes": 35,
+    "servings": 6,
+    "diet": [
+      "vegan",
+      "vegetarian",
+      "gluten-free"
+    ],
+    "image": "assets/recipe_dhokla.jpg",
+    "ingredients": [
+      {
+        "name": "gram flour",
+        "quantity": "1.5 cups"
+      },
+      {
+        "name": "yogurt",
+        "quantity": "1/2 cup"
+      },
+      {
+        "name": "lemon",
+        "quantity": "1 tbsp juice"
+      },
+      {
+        "name": "mustard seeds",
+        "quantity": "1 tsp"
+      },
+      {
+        "name": "green chilli",
+        "quantity": "2"
+      },
+      {
+        "name": "sugar",
+        "quantity": "1 tbsp"
+      },
+      {
+        "name": "eno fruit salt",
+        "quantity": "1 tsp"
+      }
+    ],
+    "steps": [
+      "Whisk gram flour, yogurt, water, lemon, sugar and salt into a smooth batter.",
+      "Fold in fruit salt and immediately pour into a greased steaming tray.",
+      "Steam until a tester comes out clean; cool slightly and cut squares.",
+      "Temper mustard seeds and chilli; drizzle over the dhokla."
+    ]
+  },
+  {
+    "id": 44,
+    "name": "Misal Pav",
+    "cuisine": "Maharashtrian",
+    "category": "Street Food",
+    "description": "Sprouted moth beans topped with spicy tarri, crunchy farsan and pav.",
+    "prepMinutes": 55,
+    "servings": 4,
+    "diet": [
+      "vegan",
+      "vegetarian"
+    ],
+    "image": "assets/recipe_misal_pav.jpg",
+    "ingredients": [
+      {
+        "name": "moth beans",
+        "quantity": "2 cups sprouted"
+      },
+      {
+        "name": "onion",
+        "quantity": "2"
+      },
+      {
+        "name": "tomato",
+        "quantity": "2"
+      },
+      {
+        "name": "misal masala",
+        "quantity": "2 tbsp"
+      },
+      {
+        "name": "coconut",
+        "quantity": "2 tbsp"
+      },
+      {
+        "name": "farsan",
+        "quantity": "1 cup"
+      },
+      {
+        "name": "pav",
+        "quantity": "8"
+      }
+    ],
+    "steps": [
+      "Pressure-cook sprouted moth beans until tender.",
+      "Cook onion, tomato and misal masala in oil until rich and aromatic.",
+      "Add beans and water; simmer to make a spicy, brothy usal.",
+      "Serve topped with farsan, chopped onion and cilantro alongside pav."
+    ]
+  },
+  {
+    "id": 45,
+    "name": "Rava Idli",
+    "cuisine": "Karnataka",
+    "category": "Breakfast",
+    "description": "Soft instant steamed semolina idlis with yogurt, vegetables and a mustard tempering.",
+    "prepMinutes": 35,
+    "servings": 4,
+    "diet": [
+      "vegetarian"
+    ],
+    "image": "assets/recipe_rava_idli.jpg",
+    "ingredients": [
+      {
+        "name": "semolina",
+        "quantity": "2 cups"
+      },
+      {
+        "name": "yogurt",
+        "quantity": "1 cup"
+      },
+      {
+        "name": "carrot",
+        "quantity": "1"
+      },
+      {
+        "name": "mustard seeds",
+        "quantity": "1 tsp"
+      },
+      {
+        "name": "curry leaves",
+        "quantity": "8"
+      },
+      {
+        "name": "cashews",
+        "quantity": "8"
+      },
+      {
+        "name": "eno fruit salt",
+        "quantity": "1 tsp"
+      }
+    ],
+    "steps": [
+      "Toast semolina lightly and cool.",
+      "Temper mustard seeds, curry leaves and cashews; mix with semolina and yogurt.",
+      "Rest 15 minutes, adding water for a thick pourable batter; fold in carrot.",
+      "Fold in fruit salt and steam in greased idli moulds until cooked through."
+    ]
+  },
+  {
+    "id": 46,
+    "name": "Vegetable Jalfrezi",
+    "cuisine": "North Indian",
+    "category": "Curry",
+    "description": "Colourful vegetables quickly stir-fried with a tangy tomato and capsicum sauce.",
+    "prepMinutes": 35,
+    "servings": 4,
+    "diet": [
+      "vegan",
+      "vegetarian",
+      "gluten-free"
+    ],
+    "image": "assets/recipe_vegetable_jalfrezi.jpg",
+    "ingredients": [
+      {
+        "name": "capsicum",
+        "quantity": "2"
+      },
+      {
+        "name": "carrot",
+        "quantity": "1"
+      },
+      {
+        "name": "cauliflower",
+        "quantity": "1 cup"
+      },
+      {
+        "name": "onion",
+        "quantity": "1"
+      },
+      {
+        "name": "tomato",
+        "quantity": "2"
+      },
+      {
+        "name": "ginger",
+        "quantity": "1 tbsp"
+      },
+      {
+        "name": "garam masala",
+        "quantity": "1 tsp"
+      }
+    ],
+    "steps": [
+      "Cut vegetables into strips or bite-sized florets.",
+      "Stir-fry onion and ginger over high heat until fragrant.",
+      "Add vegetables and cook until just tender but still bright.",
+      "Add tomato and spices; toss until a light sauce clings to the vegetables."
+    ]
+  },
+  {
+    "id": 47,
+    "name": "Cabbage Poriyal",
+    "cuisine": "Tamil",
+    "category": "Side Dish",
+    "description": "Lightly steamed shredded cabbage with coconut, mustard seeds and curry leaves.",
+    "prepMinutes": 25,
+    "servings": 4,
+    "diet": [
+      "vegan",
+      "vegetarian",
+      "gluten-free"
+    ],
+    "image": "assets/recipe_cabbage_poriyal.jpg",
+    "ingredients": [
+      {
+        "name": "cabbage",
+        "quantity": "500 g"
+      },
+      {
+        "name": "mustard seeds",
+        "quantity": "1 tsp"
+      },
+      {
+        "name": "urad dal",
+        "quantity": "1 tsp"
+      },
+      {
+        "name": "curry leaves",
+        "quantity": "8"
+      },
+      {
+        "name": "coconut",
+        "quantity": "1/4 cup"
+      },
+      {
+        "name": "green chilli",
+        "quantity": "1"
+      },
+      {
+        "name": "turmeric",
+        "quantity": "1/4 tsp"
+      }
+    ],
+    "steps": [
+      "Temper mustard seeds and urad dal in oil until the dal turns golden.",
+      "Add curry leaves, chilli and shredded cabbage with turmeric and salt.",
+      "Sprinkle a little water, cover and cook until cabbage is tender-crisp.",
+      "Fold in grated coconut and serve as a side."
+    ]
+  },
+  {
+    "id": 48,
+    "name": "Mushroom Masala",
+    "cuisine": "North Indian",
+    "category": "Curry",
+    "description": "Mushrooms cooked in a peppery onion tomato masala with coriander and garam masala.",
+    "prepMinutes": 35,
+    "servings": 4,
+    "diet": [
+      "vegan",
+      "vegetarian",
+      "gluten-free"
+    ],
+    "image": "assets/recipe_mushroom_masala.jpg",
+    "ingredients": [
+      {
+        "name": "mushrooms",
+        "quantity": "400 g"
+      },
+      {
+        "name": "onion",
+        "quantity": "2"
+      },
+      {
+        "name": "tomato",
+        "quantity": "2"
+      },
+      {
+        "name": "ginger garlic paste",
+        "quantity": "1 tbsp"
+      },
+      {
+        "name": "black pepper",
+        "quantity": "1 tsp"
+      },
+      {
+        "name": "coriander powder",
+        "quantity": "1 tsp"
+      },
+      {
+        "name": "garam masala",
+        "quantity": "1/2 tsp"
+      }
+    ],
+    "steps": [
+      "Wipe mushrooms clean and quarter larger ones.",
+      "Cook onion with ginger garlic paste until golden.",
+      "Add tomato, coriander and pepper; cook until thick.",
+      "Add mushrooms and cook over medium heat until tender and the masala coats them."
+    ]
+  },
+  {
+    "id": 49,
+    "name": "Tamarind Rice (Puliyodarai)",
+    "cuisine": "Tamil",
+    "category": "Rice",
+    "description": "South Indian rice mixed with a tangy tamarind reduction, peanuts and curry leaves.",
+    "prepMinutes": 40,
+    "servings": 4,
+    "diet": [
+      "vegan",
+      "vegetarian",
+      "gluten-free"
+    ],
+    "image": "assets/recipe_tamarind_rice_puliyodarai.jpg",
+    "ingredients": [
+      {
+        "name": "cooked rice",
+        "quantity": "3 cups"
+      },
+      {
+        "name": "tamarind",
+        "quantity": "2 tbsp"
+      },
+      {
+        "name": "peanuts",
+        "quantity": "1/4 cup"
+      },
+      {
+        "name": "mustard seeds",
+        "quantity": "1 tsp"
+      },
+      {
+        "name": "curry leaves",
+        "quantity": "10"
+      },
+      {
+        "name": "turmeric",
+        "quantity": "1/4 tsp"
+      },
+      {
+        "name": "sesame seeds",
+        "quantity": "1 tbsp"
+      }
+    ],
+    "steps": [
+      "Soak tamarind in warm water and extract a thick pulp.",
+      "Temper mustard seeds, peanuts and curry leaves in oil.",
+      "Add tamarind, turmeric and salt; simmer until reduced and glossy.",
+      "Mix the paste through cooled rice and rest briefly before serving."
+    ]
+  },
+  {
+    "id": 50,
+    "name": "Rasgulla",
+    "cuisine": "Bengali",
+    "category": "Dessert",
+    "description": "Soft chenna cheese balls gently simmered in light cardamom sugar syrup.",
+    "prepMinutes": 70,
+    "servings": 8,
+    "diet": [
+      "vegetarian",
+      "gluten-free"
+    ],
+    "image": "assets/recipe_rasgulla.jpg",
+    "ingredients": [
+      {
+        "name": "whole milk",
+        "quantity": "2 litres"
+      },
+      {
+        "name": "lemon",
+        "quantity": "3 tbsp juice"
+      },
+      {
+        "name": "sugar",
+        "quantity": "2 cups"
+      },
+      {
+        "name": "cardamom",
+        "quantity": "3"
+      },
+      {
+        "name": "rose water",
+        "quantity": "1 tsp"
+      }
+    ],
+    "steps": [
+      "Bring milk to a boil, add lemon juice gradually and separate the curds.",
+      "Drain and rinse the chenna, then knead until smooth and shape small balls.",
+      "Boil sugar and water in a wide pot; add chenna balls with room to expand.",
+      "Cover and simmer until spongy, then cool in syrup and add cardamom or rose water."
+    ]
+  }
+]

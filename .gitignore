@@ -1,0 +1,4 @@
+.env
+data/pantryai.db
+__pycache__/
+*.py[cod]
