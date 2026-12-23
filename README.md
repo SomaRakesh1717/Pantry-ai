@@ -1,6 +1,6 @@
 # Pantry AI
 
-Pantry AI is an Indian recipe RAG application with pantry and estimated-expiry tracking. The production path uses FastAPI, PostgreSQL with pgvector, per-account records, password hashing, signed HTTP-only sessions, and local embeddings and optional Gemini chat. Its interface follows the supplied Stitch project **18257278936294725996**.
+Pantry AI is an Indian recipe RAG application with pantry and estimated-expiry tracking. The production path uses FastAPI, PostgreSQL with pgvector, per-account records, password hashing, signed HTTP-only sessions, and local embeddings and optional Gemini chat. 
 
 ## Production setup on Windows
 
