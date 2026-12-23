@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fbf8f3">
+  <meta name="description" content="Cook something lovely with what is already in your pantry.">
+  <title>Pantry AI — cook with what you have</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Gelasio:wght@500;600;700&family=PT+Sans:wght@400;700&family=Material+Symbols+Outlined:FILL@0..1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <aside class="sidebar" id="sidebar">
+    <a href="/" class="brand" style="color:inherit;text-decoration:none"><span class="brand-mark"><span class="material-symbols-outlined">eco</span></span><span>Pantry AI</span></a>
+    <div class="nav-caption">YOUR KITCHEN</div>
+    <nav class="nav-list" aria-label="Main navigation">
+      <button class="nav-link" data-page="assistant"><span class="material-symbols-outlined">auto_awesome</span>Ask Pantry AI<span class="nav-spark">✦</span></button>
+      <button class="nav-link active" data-page="overview"><span class="material-symbols-outlined">grid_view</span>Overview</button>
+      <button class="nav-link" data-page="pantry"><span class="material-symbols-outlined">kitchen</span>My pantry</button>
+      <button class="nav-link" data-page="recipes"><span class="material-symbols-outlined">menu_book</span>Recipes<span class="nav-number" id="recipe-count">50</span></button>
+      <button class="nav-link" data-page="shopping"><span class="material-symbols-outlined">shopping_basket</span>Shopping list<span class="nav-number" id="shopping-count">0</span></button>
+    </nav>
+    <div class="sidebar-spacer"></div>
+    <div class="freshness-card"><span class="material-symbols-outlined">info</span><div><strong>A little freshness note</strong><p>Expiry dates are estimates, not a food safety guarantee. Check food before cooking.</p></div></div>
+    <div class="profile"><div class="avatar">R</div><div><strong>Your kitchen</strong><span>Home cook</span></div><button class="tiny-btn profile-more" data-action="logout" title="Sign out"><span class="material-symbols-outlined">logout</span></button></div>
+  </aside>
+
+  <main class="main-shell">
+    <header class="topbar"><button class="mobile-menu icon-button" id="menu-toggle" aria-label="Toggle menu"><span class="material-symbols-outlined">menu</span></button><div class="breadcrumbs"><span>Kitchen</span><span class="material-symbols-outlined">chevron_right</span><strong id="breadcrumb">Overview</strong></div><div class="top-actions"><span class="today-label" id="today-label"></span><button class="icon-button notification" title="Expiry reminders"><span class="material-symbols-outlined">notifications</span><i></i></button><div class="avatar mini">R</div></div></header>
+    <div class="page-content" id="page-content"></div>
+  </main>
+  <div id="modal-root"></div>
+  <div id="toast-root" aria-live="polite"></div>
+  <script src="/app.js?v=home-navigation-1" defer></script>
+  <script src="/stitch-overrides.js" defer></script>
+</body>
+</html>

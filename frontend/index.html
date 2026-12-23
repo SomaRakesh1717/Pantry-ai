@@ -1,38 +1,450 @@
-<!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#fbf8f3">
-  <meta name="description" content="Cook something lovely with what is already in your pantry.">
-  <title>Pantry AI — cook with what you have</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Gelasio:wght@500;600;700&family=PT+Sans:wght@400;700&family=Material+Symbols+Outlined:FILL@0..1&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/styles.css">
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pantry AI — Project Workflow</title>
+  <link rel="stylesheet" href="/assets/home/home.css?v=workflow">
+  <link href="https://fonts.googleapis.com/css2?family=Gelasio:wght@500;600;700&amp;family=PT+Sans:wght@400;700&amp;family=Red+Hat+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
 </head>
-<body>
-  <aside class="sidebar" id="sidebar">
-    <div class="brand"><span class="brand-mark"><span class="material-symbols-outlined">eco</span></span><span>Pantry AI</span></div>
-    <div class="nav-caption">YOUR KITCHEN</div>
-    <nav class="nav-list" aria-label="Main navigation">
-      <button class="nav-link" data-page="assistant"><span class="material-symbols-outlined">auto_awesome</span>Ask Pantry AI<span class="nav-spark">✦</span></button>
-      <button class="nav-link active" data-page="overview"><span class="material-symbols-outlined">grid_view</span>Overview</button>
-      <button class="nav-link" data-page="pantry"><span class="material-symbols-outlined">kitchen</span>My pantry</button>
-      <button class="nav-link" data-page="recipes"><span class="material-symbols-outlined">menu_book</span>Recipes<span class="nav-number" id="recipe-count">50</span></button>
-      <button class="nav-link" data-page="shopping"><span class="material-symbols-outlined">shopping_basket</span>Shopping list<span class="nav-number" id="shopping-count">0</span></button>
-    </nav>
-    <div class="sidebar-spacer"></div>
-    <div class="freshness-card"><span class="material-symbols-outlined">info</span><div><strong>A little freshness note</strong><p>Expiry dates are estimates, not a food safety guarantee. Check food before cooking.</p></div></div>
-    <div class="profile"><div class="avatar">R</div><div><strong>Your kitchen</strong><span>Home cook</span></div><button class="tiny-btn profile-more" data-action="logout" title="Sign out"><span class="material-symbols-outlined">logout</span></button></div>
-  </aside>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Top Site Navigation -->
+    <header class="bg-surface-container-lowest border-b border-outline-variant sticky top-0 z-30">
+      <div class="w-full px-gutter-md lg:px-gutter-xl py-gutter-md flex items-center justify-between gap-gutter-md">
+        <a href="/" class="flex items-center gap-gutter-sm shrink-0">
+          <span class="w-10 h-10 rounded-md bg-primary text-on-primary flex items-center justify-center">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">eco</span>
+          </span>
+          <span class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">Pantry AI</span>
+        </a>
 
-  <main class="main-shell">
-    <header class="topbar"><button class="mobile-menu icon-button" id="menu-toggle" aria-label="Toggle menu"><span class="material-symbols-outlined">menu</span></button><div class="breadcrumbs"><span>Kitchen</span><span class="material-symbols-outlined">chevron_right</span><strong id="breadcrumb">Overview</strong></div><div class="top-actions"><span class="today-label" id="today-label"></span><button class="icon-button notification" title="Expiry reminders"><span class="material-symbols-outlined">notifications</span><i></i></button><div class="avatar mini">R</div></div></header>
-    <div class="page-content" id="page-content"></div>
-  </main>
-  <div id="modal-root"></div>
-  <div id="toast-root" aria-live="polite"></div>
-  <script src="/app.js?v=purchase-dialog-2" defer></script>
-  <script src="/stitch-overrides.js" defer></script>
-</body>
-</html>
+        <nav aria-label="Primary site navigation" class="hidden md:flex items-center gap-gutter-lg">
+          <a href="#features" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change" data-design-text-token="label-lg">Features &amp; Benefits</a>
+          <a href="#flow-summary" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change" data-design-text-token="label-lg">Workflow</a>
+        </nav>
+
+        <div class="flex items-center gap-gutter-sm">
+          <a href="/kitchen.html?page=overview" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm rounded-full bg-primary text-on-primary px-gutter-lg py-2.5 font-label text-label-lg transition-colors duration-state-change hover:bg-on-primary-container shrink-0">
+            <span data-design-text-token="label-lg">Your Kitchen</span>
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+          </a>
+          <button id="mobile-nav-toggle" type="button" aria-label="Toggle site navigation" aria-expanded="false" class="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-full bg-surface-container-low text-on-surface border border-outline-variant">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">menu</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Menu Drawer -->
+      <div id="mobile-nav-drawer" hidden class="md:hidden border-t border-outline-variant bg-surface-container-lowest px-gutter-md py-gutter-md flex flex-col gap-gutter-sm">
+        <a href="#features" class="font-label text-label-lg text-on-surface py-2" data-design-text-token="label-lg">Features &amp; Benefits</a>
+        <a href="#flow-summary" class="font-label text-label-lg text-on-surface py-2" data-design-text-token="label-lg">Workflow</a>
+      </div>
+    </header>
+
+    <main class="flex-1">
+      <!-- Hero Section with Chicken Biryani Availability Card -->
+      <section aria-labelledby="hero-heading" class="w-full px-gutter-md lg:px-gutter-xl py-section">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+          <div class="lg:col-span-6 flex flex-col gap-gutter-lg">
+            <h1 id="hero-heading" class="font-headline text-display-lg-mobile lg:text-display-lg text-on-surface text-balance" data-design-text-token="display-lg">
+              From kitchen shelves to dinner, in four clear steps.
+            </h1>
+
+            <p class="font-body text-body-lg text-on-surface-variant text-pretty max-w-prose" data-design-text-token="body-lg">
+              Pantry AI turns what you already have into tonight&#39;s meal by connecting ingredient tracking, estimated freshness alerts, 50 Indian recipes, and AI substitution guidance into one simple workflow.
+            </p>
+
+            <div class="flex flex-wrap items-center gap-gutter-md">
+              <a href="#flow-summary" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-gutter-sm rounded-full bg-primary text-on-primary px-gutter-lg py-3 font-label text-label-lg transition-colors duration-state-change hover:bg-on-primary-container">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_downward</span>
+                <span data-design-text-token="label-lg">Explore the workflow</span>
+              </a>
+              <a href="#features" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-sm rounded-full bg-surface-container-lowest text-on-surface border border-outline-variant px-gutter-lg py-3 font-label text-label-lg transition-colors duration-state-change hover:bg-surface-container-low">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">auto_awesome</span>
+                <span data-design-text-token="label-lg">Features &amp; benefits</span>
+              </a>
+            </div>
+
+            <!-- Compact Highlights Strip -->
+            <div class="grid grid-cols-3 gap-gutter-md pt-gutter-md border-t border-outline-variant">
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="font-headline text-headline-md text-on-surface tabular-nums" data-design-text-token="headline-md">50</span>
+                <span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Indian recipes</span>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Est.</span>
+                <span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Freshness alerts</span>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="font-headline text-headline-md text-on-surface tabular-nums" data-design-text-token="headline-md">1-tap</span>
+                <span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">AI ingredient swaps</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Chicken Biryani Availability Match Card -->
+          <div class="lg:col-span-6 flex flex-col gap-gutter-md">
+            <div class="bg-surface-container-lowest rounded-xl border border-outline-variant overflow-hidden shadow-sm">
+              <img src="/assets/home/biryani-workflow.png" alt="Aromatic Chicken Biryani with saffron basmati rice and fresh herbs" class="w-full h-80 object-cover">
+              <div class="p-gutter-lg flex flex-col gap-gutter-md">
+                <div class="flex items-center justify-between gap-gutter-sm flex-wrap">
+                  <div class="flex items-center gap-gutter-sm flex-wrap">
+                    <span class="inline-flex items-center rounded-full bg-tertiary-container text-on-tertiary-container px-3 py-1 font-mono text-mono-md tabular-nums" data-design-text-token="mono-md">
+                      Example match
+                    </span>
+                    <span class="inline-flex items-center rounded-full bg-secondary-container text-on-secondary-container px-3 py-1 font-label text-label-md" data-design-text-token="label-md">
+                      Available: Chicken, Milk &amp; Eggs
+                    </span>
+                  </div>
+                  <span class="font-mono text-mono-md text-on-surface-variant tabular-nums" data-design-text-token="mono-md">75 min</span>
+                </div>
+
+                <div class="flex items-center justify-between gap-gutter-md">
+                  <div class="flex flex-col gap-gutter-xs">
+                    <h2 class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">
+                      Top availability match: Chicken Biryani
+                    </h2>
+                    <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+                      Matched from your available Chicken, Milk, and Eggs—ready to cook in one pot.
+                    </p>
+                  </div>
+                  <a href="#flow-summary" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-primary text-on-primary hover:bg-on-primary-container shrink-0" aria-label="See how the workflow matches recipes">
+                    <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_downward</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Features & Key Benefits Section -->
+      <section id="features" aria-labelledby="features-heading" class="bg-surface-container-low border-y border-outline-variant py-section">
+        <div class="w-full px-gutter-md lg:px-gutter-xl flex flex-col gap-gutter-xl">
+          <!-- Features Header -->
+          <div class="flex flex-col gap-gutter-xs max-w-prose">
+            <h2 id="features-heading" class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">
+              Features &amp; key benefits
+            </h2>
+            <p class="font-body text-body-lg text-on-surface-variant text-pretty" data-design-text-token="body-lg">
+              Built to keep your kitchen organized, surface expiring items early, and turn everyday staples into dinner.
+            </p>
+          </div>
+
+          <!-- Core Features Grid -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-lg items-stretch">
+            <article class="bg-surface-container-lowest rounded-lg border border-outline-variant p-gutter-lg flex flex-col gap-gutter-sm h-full">
+              <span class="w-10 h-10 rounded-md bg-primary-container text-on-primary-container flex items-center justify-center">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">inventory_2</span>
+              </span>
+              <h3 class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">
+                Kitchen Inventory
+              </h3>
+              <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+                Organize Fridge, Pantry, and Freezer items with exact quantities and storage zones.
+              </p>
+            </article>
+
+            <article class="bg-surface-container-lowest rounded-lg border border-outline-variant p-gutter-lg flex flex-col gap-gutter-sm h-full">
+              <span class="w-10 h-10 rounded-md bg-secondary-container text-on-secondary-container flex items-center justify-center">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">schedule</span>
+              </span>
+              <h3 class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">
+                Estimated Freshness
+              </h3>
+              <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+                Spot perishables nearing their Est. expiry date first so nothing gets forgotten.
+              </p>
+            </article>
+
+            <article class="bg-surface-container-lowest rounded-lg border border-outline-variant p-gutter-lg flex flex-col gap-gutter-sm h-full">
+              <span class="w-10 h-10 rounded-md bg-tertiary-container text-on-tertiary-container flex items-center justify-center">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu_book</span>
+              </span>
+              <h3 class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">
+                50 Indian Recipes
+              </h3>
+              <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+                Filter curries, dals, and biryanis ranked by real ingredient overlap with your shelves.
+              </p>
+            </article>
+
+            <article class="bg-surface-container-lowest rounded-lg border border-outline-variant p-gutter-lg flex flex-col gap-gutter-sm h-full">
+              <span class="w-10 h-10 rounded-md bg-primary-container text-on-primary-container flex items-center justify-center">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">auto_awesome</span>
+              </span>
+              <h3 class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">
+                Ask Pantry AI
+              </h3>
+              <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+                Get pantry-grounded ingredient swaps or send missing items to your shopping list.
+              </p>
+            </article>
+          </div>
+
+          <!-- Key Benefits & Outcomes -->
+          <div class="pt-gutter-md border-t border-outline-variant flex flex-col gap-gutter-md">
+            <span class="font-mono text-mono-md text-on-primary-container" data-design-text-token="mono-md">KEY BENEFITS &amp; OUTCOMES</span>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+              <div class="bg-surface-container-lowest rounded-lg border border-outline-variant p-gutter-lg flex flex-col gap-gutter-xs">
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="material-symbols-outlined text-[20px] text-tertiary" aria-hidden="true">eco</span>
+                  <h3 class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">Waste Less Food</h3>
+                </div>
+                <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+                  Cook short-shelf-life staples like Spinach, Chicken, Milk, and Paneer before they spoil.
+                </p>
+              </div>
+
+              <div class="bg-surface-container-lowest rounded-lg border border-outline-variant p-gutter-lg flex flex-col gap-gutter-xs">
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="material-symbols-outlined text-[20px] text-primary" aria-hidden="true">bolt</span>
+                  <h3 class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">Decide Dinner Faster</h3>
+                </div>
+                <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+                  Skip the daily guesswork with 50 Indian dishes scored by what you already have on hand.
+                </p>
+              </div>
+
+              <div class="bg-surface-container-lowest rounded-lg border border-outline-variant p-gutter-lg flex flex-col gap-gutter-xs">
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="material-symbols-outlined text-[20px] text-secondary" aria-hidden="true">shopping_bag</span>
+                  <h3 class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">Shop Smarter</h3>
+                </div>
+                <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+                  Try instant AI substitutions first, and only add truly missing items to your shopping list.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Treasure Map Workflow Section -->
+      <section id="flow-summary" aria-labelledby="flow-summary-heading" class="w-full px-gutter-md lg:px-gutter-xl py-section">
+        <div class="bg-surface-container-low rounded-xl border-2 border-dashed border-outline-variant p-gutter-lg lg:p-gutter-xl flex flex-col gap-gutter-xl relative overflow-hidden">
+          <!-- Map Header & Compass Rose -->
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md border-b border-dashed border-outline-variant pb-gutter-lg">
+            <div class="flex flex-col gap-gutter-xs max-w-prose">
+              <div class="inline-flex items-center gap-gutter-xs text-on-primary-container">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">route</span>
+                <span class="font-mono text-mono-md" data-design-text-token="mono-md">WORKFLOW PATH · KITCHEN TO TABLE</span>
+              </div>
+              <h2 id="flow-summary-heading" class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">
+                Pantry AI Workflow
+              </h2>
+              <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+                Follow the connected workflow from stocking your shelves to tonight&#39;s cooked meal.
+              </p>
+            </div>
+
+            <!-- Workflow Summary Badge -->
+            <div class="bg-surface-container-lowest rounded-full border border-outline-variant px-gutter-md py-2 flex items-center gap-gutter-sm self-start sm:self-center shrink-0">
+              <span class="w-9 h-9 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">account_tree</span>
+              </span>
+              <div class="flex flex-col">
+                <span class="font-mono text-mono-md text-on-surface" data-design-text-token="mono-md">4 STEPS + OUTPUT</span>
+                <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">End-to-End Workflow</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Clear Connected Workflow Path -->
+          <div class="flex flex-col gap-gutter-sm lg:gap-0">
+            <!-- Row 1: Step 01 to Step 02 -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-md lg:gap-0 items-center">
+              <!-- Step 01 -->
+              <div class="lg:col-span-5 bg-surface-container-lowest rounded-lg border-2 border-outline-variant p-gutter-lg flex flex-col gap-gutter-sm shadow-sm">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span class="inline-flex items-center gap-gutter-xs rounded-full bg-primary-container text-on-primary-container px-3 py-1 font-mono text-mono-md" data-design-text-token="mono-md">
+                    <span class="material-symbols-outlined text-[16px]" aria-hidden="true">flag</span>
+                    <span>01 · WORKFLOW START</span>
+                  </span>
+                  <span class="material-symbols-outlined text-[22px] text-on-primary-container" aria-hidden="true">kitchen</span>
+                </div>
+                <h3 class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">
+                  Stock Your Kitchen
+                </h3>
+                <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+                  Log Fridge, Pantry, and Freezer items with quantities and Est. expiry dates to chart your starting inventory.
+                </p>
+              </div>
+
+              <!-- Mobile Connector 01 to 02 -->
+              <div class="flex lg:hidden flex-col items-center justify-center gap-1.5 py-2" aria-hidden="true">
+                <span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+                <span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+                <span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+              </div>
+
+              <!-- Desktop Horizontal Dotted Path 01 to 02 -->
+              <div class="hidden lg:flex lg:col-span-2 items-center justify-center px-2" aria-hidden="true">
+                <svg viewBox="0 0 120 12" fill="none" class="w-full h-3 text-primary">
+                  <line x1="6" y1="6" x2="114" y2="6" stroke="currentColor" stroke-width="3.5" stroke-dasharray="1 11" stroke-linecap="round"></line>
+                </svg>
+              </div>
+
+              <!-- Step 02 -->
+              <div class="lg:col-span-5 bg-surface-container-lowest rounded-lg border-2 border-outline-variant p-gutter-lg flex flex-col gap-gutter-sm shadow-sm">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span class="inline-flex items-center gap-gutter-xs rounded-full bg-secondary-container text-on-secondary-container px-3 py-1 font-mono text-mono-md" data-design-text-token="mono-md">
+                    <span class="material-symbols-outlined text-[16px]" aria-hidden="true">visibility</span>
+                    <span>02 · FRESHNESS CHECK</span>
+                  </span>
+                  <span class="material-symbols-outlined text-[22px] text-secondary" aria-hidden="true">schedule</span>
+                </div>
+                <h3 class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">
+                  Spot Expiring Staples
+                </h3>
+                <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+                  Short-shelf-life items like Spinach, Chicken, Milk, and Paneer rise to the top so nothing gets lost on the shelf.
+                </p>
+              </div>
+            </div>
+
+            <!-- Mobile Connector 02 to 03 -->
+            <div class="flex lg:hidden flex-col items-center justify-center gap-1.5 py-2" aria-hidden="true">
+              <span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+              <span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+              <span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+            </div>
+
+            <!-- Desktop Unobstructed Dotted S-Curve Corridor: Step 02 (Right) to Step 03 (Left) -->
+            <div class="hidden lg:block h-20 w-full" aria-hidden="true">
+              <svg viewBox="0 0 1000 80" fill="none" preserveAspectRatio="none" class="w-full h-full text-primary">
+                <path d="M 792 6 C 792 46, 208 34, 208 74" stroke="currentColor" stroke-width="3.5" stroke-dasharray="1 12" stroke-linecap="round"></path>
+              </svg>
+            </div>
+
+            <!-- Row 2: Step 03 to Step 04 -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-md lg:gap-0 items-center">
+              <!-- Step 03 -->
+              <div class="lg:col-span-5 bg-surface-container-lowest rounded-lg border-2 border-outline-variant p-gutter-lg flex flex-col gap-gutter-sm shadow-sm">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span class="inline-flex items-center gap-gutter-xs rounded-full bg-tertiary-container text-on-tertiary-container px-3 py-1 font-mono text-mono-md" data-design-text-token="mono-md">
+                    <span class="material-symbols-outlined text-[16px]" aria-hidden="true">menu_book</span>
+                    <span>03 · RECIPE MATCH</span>
+                  </span>
+                  <span class="material-symbols-outlined text-[22px] text-on-tertiary-container" aria-hidden="true">restaurant_menu</span>
+                </div>
+                <h3 class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">
+                  Match 50 Indian Recipes
+                </h3>
+                <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+                  Score curries, dals, biryanis, and South Indian classics by how well they match what you already have.
+                </p>
+              </div>
+
+              <!-- Mobile Connector 03 to 04 -->
+              <div class="flex lg:hidden flex-col items-center justify-center gap-1.5 py-2" aria-hidden="true">
+                <span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+                <span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+                <span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+              </div>
+
+              <!-- Desktop Horizontal Dotted Path 03 to 04 -->
+              <div class="hidden lg:flex lg:col-span-2 items-center justify-center px-2" aria-hidden="true">
+                <svg viewBox="0 0 120 12" fill="none" class="w-full h-3 text-primary">
+                  <line x1="6" y1="6" x2="114" y2="6" stroke="currentColor" stroke-width="3.5" stroke-dasharray="1 11" stroke-linecap="round"></line>
+                </svg>
+              </div>
+
+              <!-- Step 04 -->
+              <div class="lg:col-span-5 bg-surface-container-lowest rounded-lg border-2 border-outline-variant p-gutter-lg flex flex-col gap-gutter-sm shadow-sm">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span class="inline-flex items-center gap-gutter-xs rounded-full bg-primary-container text-on-primary-container px-3 py-1 font-mono text-mono-md" data-design-text-token="mono-md">
+                    <span class="material-symbols-outlined text-[16px]" aria-hidden="true">alt_route</span>
+                    <span>04 · DECISION</span>
+                  </span>
+                  <span class="material-symbols-outlined text-[22px] text-on-primary-container" aria-hidden="true">auto_awesome</span>
+                </div>
+                <h3 class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">
+                  Ask Pantry AI or Shop
+                </h3>
+                <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+                  All items ready? Head straight to cook. Missing 1–2 items? Swap with Pantry AI or add to your shopping list.
+                </p>
+              </div>
+            </div>
+
+            <!-- Mobile Connector 04 to Output -->
+            <div class="flex lg:hidden flex-col items-center justify-center gap-1.5 py-2" aria-hidden="true">
+              <span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+              <span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+              <span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+            </div>
+
+            <!-- Desktop Unobstructed Dotted Connector: Step 04 (Right) to Final Output (Center) -->
+            <div class="hidden lg:block h-16 w-full" aria-hidden="true">
+              <svg viewBox="0 0 1000 64" fill="none" preserveAspectRatio="none" class="w-full h-full text-primary">
+                <path d="M 792 6 C 792 40, 500 24, 500 58" stroke="currentColor" stroke-width="3.5" stroke-dasharray="1 12" stroke-linecap="round"></path>
+              </svg>
+            </div>
+
+            <!-- Final Workflow Output -->
+            <div class="flex justify-center">
+              <div class="w-full max-w-xl bg-surface-container-lowest rounded-xl border-2 border-primary p-gutter-lg flex flex-col sm:flex-row items-center gap-gutter-md shadow-sm">
+                <div class="w-14 h-14 rounded-full bg-primary text-on-primary flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-[28px]" aria-hidden="true">check_circle</span>
+                </div>
+                <div class="flex flex-col gap-gutter-xs text-center sm:text-left">
+                  <span class="font-mono text-mono-md text-on-primary-container" data-design-text-token="mono-md">WORKFLOW OUTPUT · MEAL READY</span>
+                  <h3 class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">
+                    Tonight&#39;s Meal Cooked, Zero Waste
+                  </h3>
+                  <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+                    Remaining ingredients update in your kitchen inventory and loop right back into Step 01.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-surface-container-lowest border-t border-outline-variant">
+      <div class="w-full px-gutter-md lg:px-gutter-xl py-gutter-xl flex flex-col md:flex-row md:items-center justify-between gap-gutter-lg">
+        <div class="flex flex-col gap-gutter-xs">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="w-8 h-8 rounded-md bg-primary text-on-primary flex items-center justify-center">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">eco</span>
+            </span>
+            <span class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">Pantry AI</span>
+          </div>
+          <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+            Expiry dates are helpful estimates, not a guarantee of food safety. Always check look and smell before cooking.
+          </p>
+        </div>
+
+        <nav aria-label="Footer navigation" class="flex flex-wrap items-center gap-gutter-lg">
+          <a href="#features" class="font-label text-label-md text-on-surface-variant hover:text-on-surface" data-design-text-token="label-md">Features &amp; Benefits</a>
+          <a href="#flow-summary" class="font-label text-label-md text-on-surface-variant hover:text-on-surface" data-design-text-token="label-md">Workflow</a>
+        </nav>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      const toggle = document.getElementById('mobile-nav-toggle');
+      const drawer = document.getElementById('mobile-nav-drawer');
+      if (toggle && drawer) {
+        toggle.addEventListener('click', function () {
+          const isHidden = drawer.hidden;
+          drawer.hidden = !isHidden;
+          toggle.setAttribute('aria-expanded', isHidden ? 'true' : 'false');
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

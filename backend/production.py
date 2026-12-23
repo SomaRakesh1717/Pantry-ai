@@ -310,6 +310,11 @@ def index():
     return FileResponse(ROOT / "frontend" / "index.html")
 
 
+@app.get("/kitchen.html")
+def kitchen():
+    return FileResponse(ROOT / "frontend" / "kitchen.html")
+
+
 @app.get("/styles.css")
 def styles():
     return FileResponse(ROOT / "frontend" / "styles.css", media_type="text/css")
