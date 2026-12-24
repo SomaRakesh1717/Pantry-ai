@@ -4,13 +4,13 @@ if __package__:
     from .purchases import purchase_details
     from .cooking import cook_plan, remaining_stock, receipt_key, PantryChanged
     from .gemini_chat import DEFAULT_MODEL, GeminiChat
-    from .chat_context import follow_up, new_list
+    from .chat_context import dish_answer, follow_up, new_list
     from .pantry_match import match_recipe, rank_key, shortage_summary
 else:
     from purchases import purchase_details
     from cooking import cook_plan, remaining_stock, receipt_key, PantryChanged
     from gemini_chat import DEFAULT_MODEL, GeminiChat
-    from chat_context import follow_up, new_list
+    from chat_context import dish_answer, follow_up, new_list
     from pantry_match import match_recipe, rank_key, shortage_summary
 
 import json
@@ -88,6 +88,9 @@ def init_db():
           id INTEGER PRIMARY KEY, name TEXT NOT NULL, cuisine TEXT NOT NULL, category TEXT NOT NULL,
           description TEXT NOT NULL, ingredients TEXT NOT NULL, steps TEXT NOT NULL,
           prep_minutes INTEGER NOT NULL, servings INTEGER NOT NULL, diet TEXT NOT NULL, image TEXT NOT NULL
+        );
+        CREATE TABLE IF NOT EXISTS saved_recipes (
+          recipe_id INTEGER PRIMARY KEY REFERENCES recipes(id) ON DELETE CASCADE
         );
         CREATE TABLE IF NOT EXISTS recipe_vectors (
           recipe_id INTEGER PRIMARY KEY REFERENCES recipes(id) ON DELETE CASCADE,
@@ -236,6 +239,8 @@ class Handler(SimpleHTTPRequestHandler):
         path = parsed.path
         if path.startswith("/api/"):
             with connect() as db:
+                if path == "/api/saved-recipes":
+                    return send_json(self, [r[0] for r in db.execute("SELECT recipe_id FROM saved_recipes")])
                 if path == "/api/health":
                     return send_json(self, {"ok": True, "recipes": db.execute("SELECT COUNT(*) FROM recipes").fetchone()[0],
                         "aiMode": "gemini" if current_chat().key else "local", "vectorStore": "sqlite"})
@@ -266,6 +271,18 @@ class Handler(SimpleHTTPRequestHandler):
             data = get_json(self)
             path = urlparse(self.path).path
             with connect() as db:
+                if path == "/api/saved-recipes":
+                    ident, saved = data.get("recipeId"), data.get("saved")
+                    if type(ident) is not int or type(saved) is not bool:
+                        return send_json(self, {"error": "Invalid bookmark."}, 400)
+                    if not db.execute("SELECT 1 FROM recipes WHERE id=?", (ident,)).fetchone():
+                        return send_json(self, {"error": "Recipe not found."}, 404)
+                    if saved:
+                        db.execute("INSERT OR IGNORE INTO saved_recipes VALUES (?)", (ident,))
+                    else:
+                        db.execute("DELETE FROM saved_recipes WHERE recipe_id=?", (ident,))
+                    db.commit()
+                    return send_json(self, {"saved": saved})
                 if path in ("/api/cook/preview", "/api/cook/confirm"):
                     confirm = path.endswith("/confirm")
                     if confirm:
@@ -313,8 +330,12 @@ class Handler(SimpleHTTPRequestHandler):
                     saved = db.execute("SELECT payload FROM chat_context WHERE id=1").fetchone()
                     memory = json.loads(saved[0]) if saved else {}
                     catalog = {row["id"]: parse_recipe(row) for row in db.execute("SELECT * FROM recipes")}
-                    reply = follow_up(question, memory, catalog)
-                    if reply is not None:
+                    specific = dish_answer(question, memory, catalog, pantry, current_chat(), history)
+                    reply = None if specific else follow_up(question, memory, catalog)
+                    if specific:
+                        answer, memory, candidates, provider = specific
+                        source = "recipe-catalog"
+                    elif reply is not None:
                         answer, memory = reply
                         candidates, source, provider = [], "conversation", "local"
                     else:

@@ -35,7 +35,7 @@ class GeminiChat:
             if not re.fullmatch(r"[A-Za-z0-9._-]+", self.model):
                 raise ValueError("Invalid model name")
             context = [{field: r[field] for field in
-                        ("name", "servings", "prepMinutes", "steps", "checks", "usesSoon", "matchPercent")}
+                        ("name", "description", "cuisine", "category", "diet", "ingredients", "servings", "prepMinutes", "steps", "checks", "usesSoon", "matchPercent")}
                        for r in recipes]
             payload = {
                 "systemInstruction": {"parts": [{"text": INSTRUCTION}]},

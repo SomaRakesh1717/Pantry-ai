@@ -1,4 +1,4 @@
-const state = {page:"overview", pantry:[], recipes:[], shopping:[], messages:[], search:"", diet:"all", recipeResults:[], mode:"local"};
+const state = {page:"overview", pantry:[], recipes:[], shopping:[], messages:[], search:"", diet:"all", saved:new Set(), availability:"all", recipeResults:[], mode:"local"};
 const $ = (selector, root=document) => root.querySelector(selector);
 const esc = value => String(value ?? "").replace(/[&<>"']/g, char => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[char]));
 const icons = {"chicken":"🍗","paneer":"🧀","panner":"🧀","spinach":"🥬","palak":"🥬","potato":"🥔","rice":"🍚","tomato":"🍅","onion":"🧅","mutton":"🍖","noodle":"🍜","pav":"🥖","cabbage":"🥬","carrot":"🥕","mushroom":"🍄","cauliflower":"🥦","egg":"🥚","fish":"🐟","prawn":"🍤","pea":"🫛","milk":"🥛","default":"🧺"};
@@ -19,7 +19,7 @@ function toast(message){const root=$("#toast-root");root.innerHTML=`<div class="
 function dateText(date){if(!date)return "No date set";const target=new Date(date+"T00:00:00");const now=new Date();now.setHours(0,0,0,0);const diff=Math.round((target-now)/86400000);if(diff<0)return `Past estimate · ${Math.abs(diff)}d`;if(diff===0)return "Estimated today";if(diff===1)return "Estimated tomorrow";return `Est. in ${diff} days`}
 function expiryClass(date){if(!date)return "";const target=new Date(date+"T00:00:00");const now=new Date();now.setHours(0,0,0,0);const diff=Math.round((target-now)/86400000);return diff<0?"past":diff<=3?"soon":"ok"}
 function fmtDate(date){return new Date(date).toLocaleDateString(undefined,{weekday:"short",month:"short",day:"numeric"})}
-function setPage(page){state.page=page;state.search="";state.diet="all";$("#sidebar").classList.remove("open");document.querySelectorAll(".nav-link").forEach(b=>b.classList.toggle("active",b.dataset.page===page));$("#breadcrumb").textContent=({overview:"Overview",assistant:"Ask Pantry AI",pantry:"My pantry",recipes:"Recipes",shopping:"Shopping list"})[page]||"Overview";renderPage();window.scrollTo({top:0,behavior:"smooth"})}
+function setPage(page){state.page=page;state.search="";state.diet="all";state.availability="all";$("#sidebar").classList.remove("open");document.querySelectorAll(".nav-link").forEach(b=>b.classList.toggle("active",b.dataset.page===page));$("#breadcrumb").textContent=({overview:"Overview",assistant:"Ask Pantry AI",pantry:"My pantry",recipes:"Recipes",saved:"Saved recipes",shopping:"Shopping list"})[page]||"Overview";renderPage();window.scrollTo({top:0,behavior:"smooth"})}
 function isUseSoon(item) {
   return Number(item.quantity) > 0 && expiryClass(item.expiry_date) === "soon";
 }
@@ -48,14 +48,56 @@ function ingredientAmounts(recipe) {
     return `<li><strong>${esc(item.name)}</strong> · Recipe calls for ${esc(item.quantity)}${esc(detail)}${addButton}</li>`;
   }).join("");
 }
-function cardRecipe(recipe, showReason=false){return `<article class="recipe-card">${foodImage(recipe)}<div class="recipe-body"><h3>${esc(recipe.name)}</h3><p class="recipe-description">${esc(recipe.description)}</p><div class="recipe-meta"><span>◷ ${recipe.prepMinutes} min</span>${recipe.matchPercent!==undefined?`<span class="match">${recipe.matchPercent}% pantry match</span>`:`<span>${recipe.servings} servings</span>`}</div>${recipe.checks?`<div class="reason">${esc(matchSummary(recipe))}</div>`:`<div class="recipe-tags">${(recipe.diet||[]).slice(0,2).map(x=>`<span class="tag">${esc(x)}</span>`).join("")}<span class="tag">${esc(recipe.category)}</span></div>`}<button class="btn btn-quiet btn-sm" style="width:100%;margin-top:12px" data-action="recipe-detail" data-id="${recipe.id}">See recipe</button></div></article>`}
+function oneIngredientShort(recipe) {
+  return recipe.missing?.length === 1 && recipe.pending?.length === 0;
+}
+
+function shortageButton(recipe) {
+  if (!["recipes", "saved"].includes(state.page) || !oneIngredientShort(recipe)) return "";
+  const ingredient = recipe.missing[0];
+  return `<button class="btn btn-primary btn-sm" style="width:100%;margin-top:8px"
+    data-action="add-shortage" data-id="${recipe.id}" data-ingredient="${esc(ingredient.name)}">
+    Add ${esc(ingredient.shortfall)} ${esc(ingredient.name)} to shopping list</button>`;
+}
+
+function bookmarkButton(recipe) {
+  const saved = state.saved.has(recipe.id);
+  return `<button class="btn btn-quiet btn-sm" data-action="bookmark" data-id="${recipe.id}"
+    aria-label="Bookmark ${esc(recipe.name)}" aria-pressed="${saved}">
+    <span class="material-symbols-outlined" aria-hidden="true">${saved ? "bookmark" : "bookmark_add"}</span>
+    ${saved ? "Saved" : "Save recipe"}</button>`;
+}
+
+async function toggleBookmark(button, id) {
+  button.disabled = true;
+  const saved = !state.saved.has(id);
+  try {
+    await api("/api/saved-recipes", {method: "POST", body: JSON.stringify({recipeId: id, saved})});
+    if (saved) state.saved.add(id);
+    else state.saved.delete(id);
+    renderPage();
+    toast(saved ? "Recipe saved" : "Recipe removed from favourites");
+  } finally {
+    button.disabled = false;
+  }
+}
+
+function cardRecipe(recipe, showReason=false){return `<article class="recipe-card">${foodImage(recipe)}<div class="recipe-body"><h3>${esc(recipe.name)}</h3>${bookmarkButton(recipe)}<p class="recipe-description">${esc(recipe.description)}</p><div class="recipe-meta"><span>◷ ${recipe.prepMinutes} min</span>${recipe.matchPercent!==undefined?`<span class="match">${recipe.matchPercent}% pantry match</span>`:`<span>${recipe.servings} servings</span>`}</div>${recipe.checks?`<div class="reason">${esc(matchSummary(recipe))}</div>`:`<div class="recipe-tags">${(recipe.diet||[]).slice(0,2).map(x=>`<span class="tag">${esc(x)}</span>`).join("")}<span class="tag">${esc(recipe.category)}</span></div>`}<button class="btn btn-quiet btn-sm" style="width:100%;margin-top:12px" data-action="recipe-detail" data-id="${recipe.id}">See recipe</button>${shortageButton(recipe)}</div></article>`}
 function renderStats(){const count=state.pantry.length;const recipesReady=state.pantry.length?Math.min(12,Math.max(2,Math.ceil(count*1.3))):0;return `<div class="stats-grid"><div class="stat-card"><div><div class="stat-label">In your pantry</div><div class="stat-value">${count}</div><div class="stat-note">ingredients tracked</div></div><span class="stat-icon"><span class="material-symbols-outlined">kitchen</span></span></div><div class="stat-card"><div><div class="stat-label">Use soon</div><div class="stat-value">${pantrySummary()}</div><div class="stat-note">estimated within 3 days</div></div><span class="stat-icon gold"><span class="material-symbols-outlined">schedule</span></span></div><div class="stat-card"><div><div class="stat-label">Indian recipes</div><div class="stat-value">${state.recipes.length}</div><div class="stat-note">ready to explore</div></div><span class="stat-icon green"><span class="material-symbols-outlined">menu_book</span></span></div><div class="stat-card"><div><div class="stat-label">Shopping list</div><div class="stat-value">${state.shopping.filter(x=>!x.checked).length}</div><div class="stat-note">items to pick up</div></div><span class="stat-icon"><span class="material-symbols-outlined">shopping_basket</span></span></div></div>`}
 function renderExpiring(){if(!state.pantry.length)return `<div class="empty-state"><span class="material-symbols-outlined">kitchen</span><h3>Your pantry starts here</h3><p>Add a few ingredients and Pantry AI can match recipes to what you have.</p><button class="btn btn-primary btn-sm" data-action="add-ingredient"><span class="material-symbols-outlined">add</span>Add first ingredient</button></div>`;const sorted=state.pantry.filter(isUseSoon).sort((a,b)=>a.expiry_date.localeCompare(b.expiry_date)).slice(0,4);if(!sorted.length)return `<div class="empty-state"><span class="material-symbols-outlined">event_available</span><h3>No ingredients due soon</h3><p>Add optional expiry estimates to see what may need using soon.</p></div>`;return `<div class="expiring-list">${sorted.map(item=>`<div class="ingredient-row"><div class="ingredient-name"><span class="food-icon">${emojiFor(item.name)}</span><div><strong>${esc(item.name)}</strong><small>${esc(item.location)}</small></div></div><span class="quantity">${esc(item.quantity)} ${esc(item.unit)}</span><span class="expiry-pill ${expiryClass(item.expiry_date)}">${dateText(item.expiry_date)}</span></div>`).join("")}</div>`}
 function renderOverview(){const items=state.pantry.filter(x=>x.expiry_date).sort((a,b)=>a.expiry_date.localeCompare(b.expiry_date));const query=state.pantry.map(x=>x.name).join(" ");const recs=state.recipeResults.length?state.recipeResults.slice(0,3):state.recipes.slice(0,3);return `<div class="page-head"><div><div class="eyebrow">YOUR KITCHEN AT A GLANCE</div><h1 class="page-title">Good food starts right here.</h1><p class="subtitle">A little less food waste, a lot more “what's for dinner?” solved.</p></div><div class="head-actions"><button class="btn btn-quiet" data-page="pantry"><span class="material-symbols-outlined">inventory_2</span>My pantry</button><button class="btn btn-primary" data-action="add-ingredient"><span class="material-symbols-outlined">add</span>Add ingredient</button></div></div>${renderStats()}<div class="ask-banner"><div class="ask-orb"><span class="material-symbols-outlined">auto_awesome</span></div><div class="ask-copy"><strong>Not sure what to make?</strong><p>Ask Pantry AI for ideas using ingredients you already have.</p></div><button class="btn btn-primary" data-page="assistant">Ask Pantry AI<span class="material-symbols-outlined">arrow_forward</span></button></div><div class="grid home-layout"><section class="panel"><div class="panel-head"><h2 class="panel-title">A little nudge to use soon</h2><button class="text-link" data-page="pantry">See pantry →</button></div>${renderExpiring()}</section><section class="panel"><div class="panel-head"><h2 class="panel-title">Quick ideas</h2><button class="text-link" data-page="recipes">All recipes →</button></div><p class="subtitle" style="font-size:11px;margin:0 0 13px">${state.pantry.length?"Suggestions based on your tracked pantry.":"Add pantry items for personalised matches."}</p>${recs.slice(0,3).map(r=>`<div class="ingredient-row" style="grid-template-columns:1fr auto"><div class="ingredient-name"><span class="food-icon">${dishEmoji[r.category]||"🍲"}</span><div><strong>${esc(r.name)}</strong><small>${r.prepMinutes} min · ${esc(r.cuisine)}</small></div></div><button class="tiny-btn" aria-label="Open recipe" data-action="recipe-detail" data-id="${r.id}"><span class="material-symbols-outlined">arrow_forward</span></button></div>`).join("")}</section></div><div class="section-head"><h2>Recipes for your kitchen</h2><button class="text-link" data-page="recipes">Explore all ${state.recipes.length} recipes →</button></div><div class="recipe-grid">${recs.map(r=>cardRecipe(r,true)).join("")}</div>`}
 function ingredientTable(){if(!state.pantry.length)return `<div class="empty-state"><span class="material-symbols-outlined">kitchen</span><h3>Nothing on the shelf yet</h3><p>Add ingredients to keep an eye on quantities, use-by estimates, and recipe matches.</p><button class="btn btn-primary btn-sm" data-action="add-ingredient"><span class="material-symbols-outlined">add</span>Add ingredient</button></div>`;return `<table class="pantry-table"><thead><tr><th>Ingredient</th><th>Quantity</th><th>Storage</th><th>Estimated expiry</th><th></th></tr></thead><tbody>${state.pantry.map(item=>`<tr><td><div class="table-name"><span class="food-icon">${emojiFor(item.name)}</span>${esc(item.name)}</div></td><td>${esc(item.quantity)} ${esc(item.unit)}</td><td>${esc(item.location)}</td><td><span class="expiry-pill ${expiryClass(item.expiry_date)}">${item.expiry_date?`${esc(item.expiry_date)} · ${dateText(item.expiry_date)}`:"No estimate"}</span></td><td><div class="row-actions"><button class="tiny-btn" title="Use one unit" data-action="use-one" data-id="${item.id}"><span class="material-symbols-outlined">remove</span></button><button class="tiny-btn" title="Edit ingredient" data-action="edit-ingredient" data-id="${item.id}"><span class="material-symbols-outlined">edit</span></button><button class="tiny-btn" title="Remove ingredient" data-action="delete-pantry" data-id="${item.id}"><span class="material-symbols-outlined">delete</span></button></div></td></tr>`).join("")}</tbody></table>`}
 function renderPantry(){return `<div class="page-head"><div><div class="eyebrow">WHAT'S IN YOUR KITCHEN</div><h1 class="page-title">My pantry</h1><p class="subtitle">Keep your ingredients and estimated expiry dates in one handy place.</p></div><button class="btn btn-primary" data-action="add-ingredient"><span class="material-symbols-outlined">add</span>Add ingredient</button></div><div class="notice">Expiry dates are optional estimates to help plan meals. They do not determine whether food is safe to eat.</div><div class="pantry-toolbar"><input id="pantry-search" class="inline-search" placeholder="Search pantry ingredients…" style="margin-right:auto"><span class="tag">${state.pantry.length} items</span></div><section class="panel" id="pantry-table-wrap">${ingredientTable()}</section><div class="section-head"><h2>Cook something with these</h2><button class="text-link" data-page="assistant">Ask the assistant →</button></div><p class="subtitle" style="font-size:12px">Tell Pantry AI what you feel like eating and it will compare recipes with your current pantry.</p>`}
-function visibleRecipes(){let recipes=state.recipes;if(state.search){const q=state.search.toLowerCase();recipes=recipes.filter(r=>(r.name+" "+r.description+" "+r.cuisine+" "+r.category+" "+r.ingredients.map(i=>i.name).join(" ")).toLowerCase().includes(q))}if(state.diet!=="all")recipes=recipes.filter(r=>r.diet.includes(state.diet)||(state.diet==="vegetarian"&&r.diet.includes("vegan")));return recipes}
-function renderRecipes(){const recipes=visibleRecipes();return `<div class="page-head"><div><div class="eyebrow">A TABLE FULL OF POSSIBILITIES</div><h1 class="page-title">Indian recipes</h1><p class="subtitle">Familiar favourites and regional dishes, ready to meet your pantry.</p></div><button class="btn btn-primary" data-page="assistant"><span class="material-symbols-outlined">auto_awesome</span>Find my dinner</button></div><div class="toolbar"><input id="recipe-search" class="inline-search" placeholder="Search recipes, dishes or ingredients…" value="${esc(state.search)}"><select id="diet-filter" class="select"><option value="all">All diets</option><option value="vegetarian" ${state.diet==="vegetarian"?"selected":""}>Vegetarian</option><option value="vegan" ${state.diet==="vegan"?"selected":""}>Vegan</option><option value="gluten-free" ${state.diet==="gluten-free"?"selected":""}>Gluten-free</option></select><span class="tag">${recipes.length} recipes</span></div><div class="recipe-grid">${recipes.map(r=>cardRecipe(r)).join("")||`<div class="panel empty-state" style="grid-column:1/-1"><span class="material-symbols-outlined">search_off</span><h3>No recipes found</h3><p>Try another dish or clear your search.</p><button class="btn btn-quiet btn-sm" data-action="clear-search">Clear filters</button></div>`}</div>`}
+function visibleRecipes(){let recipes = state.recipes;
+  if (state.page === "saved") recipes = recipes.filter(recipe => state.saved.has(recipe.id));
+  if (state.availability === "ready") recipes = recipes.filter(recipe => recipe.ready);
+  if (state.availability === "one") recipes = recipes.filter(oneIngredientShort);
+  if(state.search){const q=state.search.toLowerCase();recipes=recipes.filter(r=>(r.name+" "+r.description+" "+r.cuisine+" "+r.category+" "+r.ingredients.map(i=>i.name).join(" ")).toLowerCase().includes(q))}if(state.diet!=="all")recipes=recipes.filter(r=>r.diet.includes(state.diet)||(state.diet==="vegetarian"&&r.diet.includes("vegan")));return recipes}
+function renderRecipes(){
+  if (state.page === "saved" && !state.saved.size) {
+    return `<h1 class="page-title">Saved recipes</h1><section class="panel empty-state"><h3>No favourites yet</h3><p>Select Save recipe on a dish to keep it here.</p><button class="btn btn-primary" data-page="recipes">Browse recipes</button></section>`;
+  }
+  const recipes=visibleRecipes();return `<div class="page-head"><div><div class="eyebrow">A TABLE FULL OF POSSIBILITIES</div><h1 class="page-title">${state.page === "saved" ? "Saved recipes" : "Indian recipes"}</h1><p class="subtitle">Familiar favourites and regional dishes, ready to meet your pantry.</p></div><button class="btn btn-primary" data-page="assistant"><span class="material-symbols-outlined">auto_awesome</span>Find my dinner</button></div><div class="toolbar"><input id="recipe-search" class="inline-search" placeholder="Search recipes, dishes or ingredients…" value="${esc(state.search)}"><select id="diet-filter" class="select"><option value="all">All diets</option><option value="vegetarian" ${state.diet==="vegetarian"?"selected":""}>Vegetarian</option><option value="vegan" ${state.diet==="vegan"?"selected":""}>Vegan</option><option value="gluten-free" ${state.diet==="gluten-free"?"selected":""}>Gluten-free</option></select><select id="availability-filter" aria-label="Pantry availability" class="select"><option value="all">All pantry matches</option><option value="ready" ${state.availability==="ready"?"selected":""}>Ready to cook</option><option value="one" ${state.availability==="one"?"selected":""}>Missing just one</option></select><span class="tag">${recipes.length} recipes</span></div><div class="recipe-grid">${recipes.map(r=>cardRecipe(r)).join("")||`<div class="panel empty-state" style="grid-column:1/-1"><span class="material-symbols-outlined">search_off</span><h3>No recipes found</h3><p>${state.availability === "one" ? "No recipes match these filters with exactly one ingredient short. Update your pantry or clear the filters." : "Try another dish or clear your filters."}</p><button class="btn btn-quiet btn-sm" data-action="clear-search">Clear filters</button></div>`}</div>`}
 function markdown(text){let html=esc(text);html=html.replace(/\*\*(.+?)\*\*/g,"<strong>$1</strong>").replace(/^\s*[-•]\s+(.+)$/gm,"• $1").replace(/\n/g,"<br>");return html}
 function renderMessage(message) {
   const content = message.role === "assistant" ? markdown(message.content) : esc(message.content);
@@ -79,9 +121,16 @@ function shoppingRow(item) {
     ${purchase}<button class="tiny-btn" data-action="delete-shopping" data-id="${item.id}" aria-label="Remove">
       <span class="material-symbols-outlined">close</span></button></div>`;
 }
-function renderPage(){const root=$("#page-content");root.innerHTML=state.page==="assistant"?renderAssistant():state.page==="pantry"?renderPantry():state.page==="recipes"?renderRecipes():state.page==="shopping"?renderShopping():renderOverview();bindPageInputs();if(state.page==="assistant"){$("#chat-messages").scrollTop=$("#chat-messages").scrollHeight}}
+function renderPage(){const root=$("#page-content");root.innerHTML=state.page==="assistant"?renderAssistant():state.page==="pantry"?renderPantry():["recipes","saved"].includes(state.page)?renderRecipes():state.page==="shopping"?renderShopping():renderOverview();bindPageInputs();if(state.page==="assistant"){$("#chat-messages").scrollTop=$("#chat-messages").scrollHeight}}
 function renderAuth(signup=false,error=""){state.messages=[];document.body.classList.add("auth-mode");$("#sidebar").style.display="none";$(".topbar").style.display="none";$("#page-content").innerHTML=`<div class="auth-layout"><section class="auth-card"><div class="brand"><span class="brand-mark"><span class="material-symbols-outlined">eco</span></span><span>Pantry AI</span></div><div class="eyebrow">A FRESH START IN YOUR KITCHEN</div><h1 class="page-title">${signup?"Create your kitchen account":"Welcome back"}</h1><p class="subtitle">Your pantry, recipes, and conversations stay in your account.</p>${error?`<div class="notice auth-error">${esc(error)}</div>`:""}<form id="auth-form" class="auth-form">${signup?`<div class="field"><label for="auth-name">Your name</label><input id="auth-name" name="name" autocomplete="name" maxlength="100" required></div>`:""}<div class="field"><label for="auth-email">Email address</label><input id="auth-email" name="email" type="email" autocomplete="email" maxlength="254" required></div><div class="field"><label for="auth-password">Password</label><input id="auth-password" name="password" type="password" autocomplete="${signup?"new-password":"current-password"}" minlength="10" required><small>At least 10 characters.</small></div><button class="btn btn-primary" type="submit">${signup?"Create account":"Sign in"}</button></form><button class="text-link auth-switch" data-action="auth-switch" data-signup="${!signup}">${signup?"Already have an account? Sign in":"New to Pantry AI? Create an account"}</button><p class="auth-privacy">Your pantry data is private to your account.</p></section></div>`;$("#auth-form").addEventListener("submit",async e=>{e.preventDefault();const body=Object.fromEntries(new FormData(e.currentTarget));try{await api(`/api/auth/${signup?"register":"login"}`,{method:"POST",body:JSON.stringify(body)});document.body.classList.remove("auth-mode");$("#sidebar").style.display="";$(".topbar").style.display="";await loadData(true);openKitchenPage()}catch(err){renderAuth(signup,err.message)}})}
-function bindPageInputs(){const pantrySearch=$("#pantry-search");if(pantrySearch)pantrySearch.addEventListener("input",()=>{const value=pantrySearch.value.toLowerCase();const filtered=state.pantry.filter(x=>x.name.toLowerCase().includes(value));$("#pantry-table-wrap").innerHTML=filtered.length?`<table class="pantry-table"><thead><tr><th>Ingredient</th><th>Quantity</th><th>Storage</th><th>Estimated expiry</th><th></th></tr></thead><tbody>${filtered.map(item=>`<tr><td><div class="table-name"><span class="food-icon">${emojiFor(item.name)}</span>${esc(item.name)}</div></td><td>${esc(item.quantity)} ${esc(item.unit)}</td><td>${esc(item.location)}</td><td><span class="expiry-pill ${expiryClass(item.expiry_date)}">${item.expiry_date?dateText(item.expiry_date):"No estimate"}</span></td><td><button class="tiny-btn" data-action="edit-ingredient" data-id="${item.id}"><span class="material-symbols-outlined">edit</span></button><button class="tiny-btn" data-action="delete-pantry" data-id="${item.id}"><span class="material-symbols-outlined">delete</span></button></td></tr>`).join("")}</tbody></table>`:`<div class="empty-state"><h3>No matching ingredients</h3></div>`});const rs=$("#recipe-search");if(rs)rs.addEventListener("input",()=>{state.search=rs.value;const cursor=rs.selectionStart;renderPage();const field=$("#recipe-search");field.focus();field.setSelectionRange(cursor,cursor)});const diet=$("#diet-filter");if(diet)diet.addEventListener("change",()=>{state.diet=diet.value;renderPage()});const form=$("#chat-form");if(form)form.addEventListener("submit",sendChat);const input=$("#chat-input");if(input)input.addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();form.requestSubmit()}})}
+function bindPageInputs(){
+  const availability = $("#availability-filter");
+  availability?.addEventListener("change", () => {
+    state.availability = availability.value;
+    renderPage();
+    $("#availability-filter").focus();
+  });
+  const pantrySearch=$("#pantry-search");if(pantrySearch)pantrySearch.addEventListener("input",()=>{const value=pantrySearch.value.toLowerCase();const filtered=state.pantry.filter(x=>x.name.toLowerCase().includes(value));$("#pantry-table-wrap").innerHTML=filtered.length?`<table class="pantry-table"><thead><tr><th>Ingredient</th><th>Quantity</th><th>Storage</th><th>Estimated expiry</th><th></th></tr></thead><tbody>${filtered.map(item=>`<tr><td><div class="table-name"><span class="food-icon">${emojiFor(item.name)}</span>${esc(item.name)}</div></td><td>${esc(item.quantity)} ${esc(item.unit)}</td><td>${esc(item.location)}</td><td><span class="expiry-pill ${expiryClass(item.expiry_date)}">${item.expiry_date?dateText(item.expiry_date):"No estimate"}</span></td><td><button class="tiny-btn" data-action="edit-ingredient" data-id="${item.id}"><span class="material-symbols-outlined">edit</span></button><button class="tiny-btn" data-action="delete-pantry" data-id="${item.id}"><span class="material-symbols-outlined">delete</span></button></td></tr>`).join("")}</tbody></table>`:`<div class="empty-state"><h3>No matching ingredients</h3></div>`});const rs=$("#recipe-search");if(rs)rs.addEventListener("input",()=>{state.search=rs.value;const cursor=rs.selectionStart;renderPage();const field=$("#recipe-search");field.focus();field.setSelectionRange(cursor,cursor)});const diet=$("#diet-filter");if(diet)diet.addEventListener("change",()=>{state.diet=diet.value;renderPage()});const form=$("#chat-form");if(form)form.addEventListener("submit",sendChat);const input=$("#chat-input");if(input)input.addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();form.requestSubmit()}})}
 async function sendChat(event) {
   event.preventDefault();
   const input = $("#chat-input");
@@ -101,11 +150,47 @@ async function sendChat(event) {
   if (state.messages === messages && state.page === "assistant") renderPage();
 }
 function openIngredientModal(item=null){const editing=!!item;const value=item||{};const root=$("#modal-root");root.innerHTML=`<div class="modal-backdrop" data-action="close-modal"><section class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title"><div class="modal-header"><h2 id="modal-title">${editing?"Edit ingredient":"Add to your pantry"}</h2><button class="icon-button" data-action="close-modal" aria-label="Close"><span class="material-symbols-outlined">close</span></button></div><form class="modal-body" id="ingredient-form"><div class="form-grid"><div class="field full"><label for="ingredient-name">Ingredient name</label><input required id="ingredient-name" name="name" placeholder="e.g. spinach" value="${esc(value.name||"")}"></div><div class="field"><label for="ingredient-quantity">Quantity</label><input id="ingredient-quantity" name="quantity" type="number" min="0" step="any" value="${esc(value.quantity??1)}"></div><div class="field"><label for="ingredient-unit">Unit</label><select id="ingredient-unit" name="unit">${["item","g","kg","ml","L","cup","tbsp","tsp","bunch","pack","piece","clove","pinch"].map(x=>`<option ${value.unit===x?"selected":""}>${x}</option>`).join("")}</select></div><div class="field"><label for="ingredient-location">Storage location</label><select id="ingredient-location" name="location">${["Pantry","Fridge","Freezer","Counter"].map(x=>`<option ${value.location===x?"selected":""}>${x}</option>`).join("")}</select></div><div class="field"><label for="ingredient-expiry">Estimated expiry</label><input id="ingredient-expiry" name="expiryDate" type="date" value="${esc(value.expiry_date||"")}"></div></div><div class="notice" style="margin-top:14px">Expiry is optional. Enter an estimate from your label or your own judgment.</div><div class="modal-actions"><button class="btn btn-quiet" type="button" data-action="close-modal">Cancel</button><button class="btn btn-primary" type="submit">${editing?"Save changes":"Add ingredient"}</button></div></form></section></div>`;$("#ingredient-form").addEventListener("submit",async e=>{e.preventDefault();const form=new FormData(e.currentTarget);const body=Object.fromEntries(form.entries());body.quantity=Number(body.quantity||1);if(!body.expiryDate)body.expiryDate=null;try{if(editing)await api(`/api/pantry/${item.id}`,{method:"PATCH",body:JSON.stringify(body)});else await api("/api/pantry",{method:"POST",body:JSON.stringify(body)});$("#modal-root").innerHTML="";await loadData();renderPage();toast(editing?"Ingredient updated":"Added to your pantry")}catch(error){toast(error.message)}})}
+function splitShoppingAmount(value) {
+  return /^(\d+(?:[./]\d+)?|\.\d+)\s*([a-zA-Z]*)(?:\s+(cooked|sprouted|juice))?$/i.exec(String(value).trim());
+}
+
+function shoppingUnits(name, requestedUnit = "") {
+  const normalize = text => text.trim().toLowerCase().replace(/\bpanner\b/g, "paneer");
+  const ingredient = normalize(name);
+  const units = new Set();
+  function add(unit) { if (unit) units.add(unit); }
+  add(requestedUnit);
+  const groups = [
+    [/^(milk|water|oil|coconut milk|lemon juice|vinegar)$/, ["ml", "L"]],
+    [/^(paneer|chicken|mutton|fish|prawns?|.*rice|.*flour|sugar|butter|noodles)$/, ["g", "kg"]],
+    [/^(eggs?|onions?|potato(?:es)?|tomato(?:es)?|carrots?|lemons?)$/, ["piece"]],
+  ];
+  for (const [pattern, options] of groups) {
+    if (pattern.test(ingredient)) options.forEach(add);
+  }
+  for (const recipe of state.recipes) {
+    for (const item of recipe.ingredients) {
+      if (normalize(item.name) !== ingredient) continue;
+      const amount = splitShoppingAmount(item.quantity.replace(/^a pinch$/i, "1 pinch"));
+      if (amount) add(amount[2] || "piece");
+    }
+  }
+  for (const lot of state.pantry) {
+    if (normalize(lot.name) === ingredient) add(lot.unit);
+  }
+  return [...units];
+}
+
+function unitOptions(units) {
+  return units.map(unit => `<option value="${esc(unit)}"></option>`).join("");
+}
+
 function openPurchaseModal(item, checkbox) {
   const root = $("#modal-root");
   const requested = String(item.quantity || "").trim();
-  const parsed = /^(\d+(?:[./]\d+)?|\.\d+)\s*([a-zA-Z]*)(?: (cooked|sprouted|juice))?$/.exec(requested);
-  const unit = parsed ? parsed[2] || "item" : "";
+  const parsed = splitShoppingAmount(requested) || /^(\d+(?:[./]\d+)?|\.\d+)\s+(.+)$/.exec(requested);
+  const suggestions = shoppingUnits(item.name, parsed?.[2]);
+  const unit = parsed?.[2] || suggestions[0] || "";
   const name = parsed?.[3] === "juice" ? `${item.name} juice`
     : parsed?.[3] ? `${parsed[3]} ${item.name}` : item.name;
   root.innerHTML = `<div class="modal-backdrop"><section class="modal" role="dialog" aria-modal="true" aria-labelledby="purchase-title">
@@ -115,7 +200,7 @@ function openPurchaseModal(item, checkbox) {
       <div class="form-grid">
         <label class="field">Quantity purchased<input name="quantity" type="text" required value="${esc(parsed?.[1] || "")}" placeholder="e.g. 150 or 1/2"></label>
         <label class="field">Unit<input name="unit" list="purchase-units" required maxlength="30" value="${esc(unit)}" placeholder="e.g. g or pack"></label>
-        <datalist id="purchase-units">${["item","g","kg","ml","L","cup","tbsp","tsp","bunch","pack","piece","clove","pinch"].map(u=>`<option value="${u}"></option>`).join("")}</datalist>
+        <datalist id="purchase-units">${unitOptions(suggestions)}</datalist>
         <label class="field">Storage location<select name="location" required><option value="">Choose location</option>
           ${["Pantry","Fridge","Freezer","Counter"].map(loc=>`<option>${loc}</option>`).join("")}</select></label>
         <label class="field">Estimated expiry<input name="expiryDate" type="date" required></label>
@@ -166,7 +251,43 @@ function openPurchaseModal(item, checkbox) {
   };
   fields.quantity.focus();
 }
-function openShoppingModal(){const root=$("#modal-root");root.innerHTML=`<div class="modal-backdrop" data-action="close-modal"><section class="modal" role="dialog" aria-modal="true"><div class="modal-header"><h2>Add a shopping item</h2><button class="icon-button" data-action="close-modal"><span class="material-symbols-outlined">close</span></button></div><form class="modal-body" id="shopping-form"><div class="form-grid"><div class="field"><label for="shop-name">Ingredient</label><input required name="name" id="shop-name" placeholder="e.g. green chillies"></div><div class="field"><label for="shop-quantity">Quantity</label><input name="quantity" id="shop-quantity" value="1"></div></div><div class="modal-actions"><button class="btn btn-quiet" type="button" data-action="close-modal">Cancel</button><button class="btn btn-primary" type="submit">Add to list</button></div></form></section></div>`;$("#shopping-form").addEventListener("submit",async e=>{e.preventDefault();const body=Object.fromEntries(new FormData(e.currentTarget));try{await api("/api/shopping-list",{method:"POST",body:JSON.stringify(body)});await loadData();$("#modal-root").innerHTML="";renderPage();toast("Added to shopping list")}catch(error){toast(error.message)}})}
+function openShoppingModal() {
+  const root = $("#modal-root");
+  root.innerHTML = `<div class="modal-backdrop" data-action="close-modal"><section class="modal" role="dialog" aria-modal="true" aria-labelledby="shop-title">
+    <div class="modal-header"><h2 id="shop-title">Add a shopping item</h2><button class="icon-button" data-action="close-modal" aria-label="Close">×</button></div>
+    <form class="modal-body" id="shopping-form"><div class="form-grid">
+      <label class="field full">Ingredient<input required name="name" id="shop-name" placeholder="e.g. paneer"></label>
+      <label class="field">Quantity<input required name="quantity" id="shop-quantity" value="1" placeholder="e.g. 150 or 1/2"></label>
+      <label class="field">Unit<input name="unit" id="shop-unit" list="shop-units" maxlength="30" placeholder="Choose or type a unit"></label>
+      <datalist id="shop-units"></datalist></div>
+      <div class="modal-actions"><button class="btn btn-quiet" type="button" data-action="close-modal">Cancel</button><button class="btn btn-primary" type="submit">Add to list</button></div>
+    </form></section></div>`;
+  const form = $("#shopping-form");
+  const {name, unit, quantity} = form.elements;
+  let manualUnit = false;
+  name.addEventListener("input", () => {
+    const suggestions = shoppingUnits(name.value);
+    $("#shop-units").innerHTML = unitOptions(suggestions);
+    if (!manualUnit) unit.value = suggestions[0] || "";
+  });
+  unit.addEventListener("input", () => { manualUnit = Boolean(unit.value.trim()); });
+  form.addEventListener("submit", async event => {
+    event.preventDefault();
+    const parsed = splitShoppingAmount(quantity.value);
+    if (!parsed || Number(parsed[1].split("/")[0]) <= 0 || /\/0+$/.test(parsed[1])) return toast("Enter a positive quantity, such as 150 or 1/2.");
+    const chosenUnit = parsed[2] || unit.value.trim();
+    if (!chosenUnit) { unit.focus(); return toast("Choose or type a unit for this item."); }
+    const amount = [parsed[1], chosenUnit, parsed[3]].filter(Boolean).join(" ");
+    if (amount.length > 50) return toast("Shorten the quantity or unit.");
+    try {
+      await api("/api/shopping-list", {method: "POST", body: JSON.stringify({name: name.value.trim(), quantity: amount})});
+      await loadData();
+      closeModal();
+      renderPage();
+      toast("Added to shopping list");
+    } catch (error) { toast(error.message); }
+  });
+}
 function recipeModal(id){const recipe=state.recipeResults.find(r=>r.id===Number(id))||state.recipes.find(r=>r.id===Number(id));if(!recipe)return;const root=$("#modal-root");root.innerHTML=`<div class="modal-backdrop" data-action="close-modal"><section class="modal" role="dialog" aria-modal="true"><div class="modal-header"><h2>${esc(recipe.name)}</h2><button class="icon-button" data-action="close-modal"><span class="material-symbols-outlined">close</span></button></div><div class="modal-body">${foodImage(recipe,"detail-hero")}<p class="subtitle" style="font-size:12px">${esc(recipe.description)} · ${recipe.prepMinutes} min · serves ${recipe.servings}</p>${recipe.have?`<div class="notice" style="margin-top:12px">Pantry match: ${recipe.matchPercent}% · ${recipe.have.length} ingredients available · ${recipe.missing.length} to get${recipe.pending?.length ? ` · ${recipe.pending.length} to check` : ""}</div>`:""}<div class="detail-section"><h3>Ingredients</h3><ul class="ingredient-check">${ingredientAmounts(recipe)}</ul></div><div class="detail-section"><h3>Let's cook</h3><ol>${recipe.steps.map(step=>`<li>${esc(step)}</li>`).join("")}</ol></div><div class="modal-actions cook-actions"><button class="btn btn-primary" data-action="cook-recipe" data-id="${recipe.id}">Cook this</button><button class="btn btn-quiet" data-action="ask-recipe" data-name="${esc(recipe.name)}">Ask AI about this</button>${recipe.missing?.length?`<button class="btn btn-primary" data-action="add-missing" data-id="${recipe.id}">Add missing to list</button>`:""}</div></div></section></div>`}
 function cookIngredient(item) {
   const lots = item.lots.map(lot => `
@@ -295,7 +416,7 @@ async function saveRecipeShortages(recipeId, ingredient) {
     for (const control of dialogButtons) control.disabled = false;
   }
 }
-async function handleClick(event){const page=event.target.closest("[data-page]");if(page){setPage(page.dataset.page);return}const prompt=event.target.closest("[data-prompt]");if(prompt){if(state.page!=="assistant")setPage("assistant");requestAnimationFrame(()=>{$("#chat-input").value=prompt.dataset.prompt;$("#chat-form").requestSubmit()});return}const target=event.target.closest("[data-action]");if(!target)return;const action=target.dataset.action;const id=Number(target.dataset.id);try{if(action==="auth-switch")return renderAuth(target.dataset.signup==="true");if(action==="logout"){await api("/api/auth/logout",{method:"POST",body:"{}"});return renderAuth()}if(action==="add-ingredient")return openIngredientModal();if(action==="edit-ingredient")return openIngredientModal(state.pantry.find(x=>x.id===id));if(action==="close-modal"){if(target===event.target||target.tagName==="BUTTON")closeModal();return}if(action==="recipe-detail")return recipeModal(id);if(action==="cook-recipe")return openCookModal(id);if(action==="add-shopping")return openShoppingModal();if(action==="delete-pantry"){if(confirm("Remove this ingredient from your pantry?")){await api(`/api/pantry/${id}`,{method:"DELETE"});await loadData();renderPage();toast("Ingredient removed")}return}if(action==="use-one"){const item=state.pantry.find(x=>x.id===id);if(!item)return;const quantity=Math.max(0,Number(item.quantity)-1);if(quantity===0)await api(`/api/pantry/${id}`,{method:"DELETE"});else await api(`/api/pantry/${id}`,{method:"PATCH",body:JSON.stringify({name:item.name, quantity, unit:item.unit, location:item.location, expiryDate:item.expiry_date})});await loadData();renderPage();toast(quantity?"Pantry quantity updated":"Ingredient used up");return}if(action==="delete-shopping"){await api(`/api/shopping-list/${id}`,{method:"DELETE"});await loadData();renderPage();return}if(action==="toggle-shopping"){
+async function handleClick(event){const page=event.target.closest("[data-page]");if(page){setPage(page.dataset.page);return}const prompt=event.target.closest("[data-prompt]");if(prompt){if(state.page!=="assistant")setPage("assistant");requestAnimationFrame(()=>{$("#chat-input").value=prompt.dataset.prompt;$("#chat-form").requestSubmit()});return}const target=event.target.closest("[data-action]");if(!target)return;const action=target.dataset.action;const id=Number(target.dataset.id);try{if(action==="bookmark")return await toggleBookmark(target,id);if(action==="auth-switch")return renderAuth(target.dataset.signup==="true");if(action==="logout"){await api("/api/auth/logout",{method:"POST",body:"{}"});return renderAuth()}if(action==="add-ingredient")return openIngredientModal();if(action==="edit-ingredient")return openIngredientModal(state.pantry.find(x=>x.id===id));if(action==="close-modal"){if(target===event.target||target.tagName==="BUTTON")closeModal();return}if(action==="recipe-detail")return recipeModal(id);if(action==="cook-recipe")return openCookModal(id);if(action==="add-shopping")return openShoppingModal();if(action==="delete-pantry"){if(confirm("Remove this ingredient from your pantry?")){await api(`/api/pantry/${id}`,{method:"DELETE"});await loadData();renderPage();toast("Ingredient removed")}return}if(action==="use-one"){const item=state.pantry.find(x=>x.id===id);if(!item)return;const quantity=Math.max(0,Number(item.quantity)-1);if(quantity===0)await api(`/api/pantry/${id}`,{method:"DELETE"});else await api(`/api/pantry/${id}`,{method:"PATCH",body:JSON.stringify({name:item.name, quantity, unit:item.unit, location:item.location, expiryDate:item.expiry_date})});await loadData();renderPage();toast(quantity?"Pantry quantity updated":"Ingredient used up");return}if(action==="delete-shopping"){await api(`/api/shopping-list/${id}`,{method:"DELETE"});await loadData();renderPage();return}if(action==="toggle-shopping"){
     const item=state.shopping.find(row=>row.id===id);
     if(item && !item.checked){
       if (target.type === "checkbox") target.checked=false;
@@ -303,7 +424,7 @@ async function handleClick(event){const page=event.target.closest("[data-page]")
     }
     return;
   }
-  if(action==="clear-done"){for(const item of state.shopping.filter(x=>x.checked))await api(`/api/shopping-list/${item.id}`,{method:"DELETE"});await loadData();renderPage();return}if(action==="clear-search"){state.search="";state.diet="all";renderPage();return}if(action==="add-missing" || action==="add-shortage"){
+  if(action==="clear-done"){for(const item of state.shopping.filter(x=>x.checked))await api(`/api/shopping-list/${item.id}`,{method:"DELETE"});await loadData();renderPage();return}if(action==="clear-search"){state.search="";state.diet="all";state.availability="all";renderPage();return}if(action==="add-missing" || action==="add-shortage"){
     await saveRecipeShortages(id, target.dataset.ingredient);
     return;
   }
@@ -311,7 +432,7 @@ async function handleClick(event){const page=event.target.closest("[data-page]")
 function openKitchenPage() {
   const params = new URLSearchParams(location.search);
   const page = params.get("page");
-  setPage(["overview", "pantry", "recipes", "assistant", "shopping"].includes(page) ? page : "overview");
+  setPage(["overview", "pantry", "recipes", "saved", "assistant", "shopping"].includes(page) ? page : "overview");
   if (state.page === "recipes" && params.has("recipe")) recipeModal(params.get("recipe"));
   if (state.page === "pantry" && params.get("add") === "1") openIngredientModal();
 }
@@ -334,11 +455,11 @@ async function restoreChatHistory() {
 
 async function loadData(restoreChat = false) {
   const version = ++dataVersion;
-  const [pantry, recipes, shopping, health] = await Promise.all([
-    api("/api/pantry"), api("/api/recipes"), api("/api/shopping-list"), api("/api/health")
+  const [pantry, recipes, shopping, health, saved] = await Promise.all([
+    api("/api/pantry"), api("/api/recipes"), api("/api/shopping-list"), api("/api/health"), api("/api/saved-recipes")
   ]);
   if (version !== dataVersion) return;
-  Object.assign(state, {pantry, recipes, shopping, mode: health.aiMode, recipeResults: []});
+  Object.assign(state, {pantry, recipes, shopping, saved: new Set(saved), mode: health.aiMode, recipeResults: []});
   $("#recipe-count").textContent = recipes.length;
   $("#shopping-count").textContent = shopping.filter(item => !item.checked).length;
   if (restoreChat) void restoreChatHistory();

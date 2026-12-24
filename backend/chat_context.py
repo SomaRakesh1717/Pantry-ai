@@ -33,6 +33,96 @@ def scaled_quantity(quantity, ratio):
     return " ".join([str(amount), *suffix])
 
 
+def dish_words(text):
+    text = re.sub(r"\bpanner\b", "paneer", text.lower())
+    text = re.sub(r"\bvada\s+pav\b", "vadapav", text)
+    text = re.sub(r"\bvegetable (biryani|curry)\b", r"veg \1", text)
+    return " ".join(re.findall(r"[a-z0-9]+", text))
+
+
+def dish_answer(question, memory, catalog, pantry, model, history):
+    """Answer about a specific catalog entry before ranking general suggestions."""
+    if __package__:
+        from .pantry_match import match_recipe, shortage_summary
+    else:
+        from pantry_match import match_recipe, shortage_summary
+
+    q = dish_words(question)
+    if re.search(r"\b(?:recipes?|dishes?|meals?) (?:similar to|like|instead of)\b", q):
+        return None
+    hits = []
+    for recipe in catalog.values():
+        for alias in filter(None, re.split(r"[()]", recipe["name"])):
+            title = dish_words(alias)
+            for match in re.finditer(r"\b" + re.escape(title) + r"\b", q):
+                hits.append((match.start(), match.end(), recipe["id"]))
+    ids = {ident for start, end, ident in hits
+           if not any(a <= start and end <= b and (a, b) != (start, end) for a, b, _ in hits)}
+    if len(ids) > 1:
+        names = ", ".join(catalog[i]["name"] for i in sorted(ids))
+        return f"Which dish should I look up first? {names}.", memory, [], "local"
+    if not ids:
+        # Keep numbered choices and serving changes in the existing conversation flow.
+        if not (memory.get("selected") in catalog and
+                (re.search(r"\b(it|its|this dish|that dish|this recipe|that recipe)\b", q)
+                 or re.fullmatch(r"(ingredients?|steps?|cooking time|how long|what ingredients|how many servings)", q))):
+            return None
+        if POSITION.search(q) or re.search(r"\b(suggest|recommend|instead|another)\b", q):
+            return None
+    selected = next(iter(ids)) if ids else memory["selected"]
+    recipe = catalog[selected]
+    base = recipe["servings"]
+    servings = memory.get("servings", base) if memory.get("selected") == selected else base
+    context = {"ids": memory.get("ids", []), "selected": selected, "servings": servings}
+    # Preserve an explicit serving request on a named dish and existing resize prompts.
+    if SERVINGS.search(q) or re.search(r"\b(double|halve|half|scale|change|adjust)\b", q):
+        resized = follow_up(question, context, {selected: recipe})
+        if resized:
+            answer, context = resized
+            if context.get("awaitCount") or answer.startswith("Choose a whole") or not SERVINGS.search(q):
+                return answer, context, [], "local"
+            servings = context["servings"]
+    ratio = Fraction(servings, base)
+    ingredients = [dict(i, quantity=scaled_quantity(i["quantity"], ratio)) for i in recipe["ingredients"]]
+    dish = match_recipe(dict(recipe, ingredients=ingredients, servings=servings), pantry)
+    name = recipe["name"]
+    intro = f"**{name} · {servings} servings**"
+    summary = f"{recipe['description']} Listed time: {recipe['prepMinutes']} minutes."
+    parts = []
+    if re.search(r"\b(cuisine|region|origin)\b", q):
+        parts.append(f"Listed cuisine: {recipe['cuisine']}.")
+    if re.search(r"\b(diet|vegetarian|vegan|gluten free)\b", q):
+        labels = ", ".join(recipe["diet"])
+        parts.append(f"Listed dietary tags: {labels}." if labels else "This recipe has no recorded dietary tags.")
+    if re.search(r"\b(time|minutes|how long|duration)\b", q):
+        parts.append(f"The recipe lists {recipe['prepMinutes']} minutes for its original {base} servings.")
+    if re.search(r"\b(serves|servings|portions|people)\b", q) and not SERVINGS.search(q):
+        parts.append(f"The original recipe serves {base}. The current quantities serve {servings}.")
+    if re.search(r"\b(pantry|missing|short|have enough|can i (make|cook)|shopping)\b", q):
+        parts.append("Your pantry covers all listed ingredients." if dish["ready"] else shortage_summary(dish))
+    if re.search(r"\b(ingredients?|how much|how many|quantity|quantities)\b", q) and not re.search(r"\b(how many (servings|people|minutes|portions))\b", q):
+        # Ignore the dish title when identifying the ingredient being asked about.
+        subject = q
+        for start, end, _ in sorted(hits, reverse=True):
+            subject = subject[:start] + " " * (end - start) + subject[end:]
+        requested = [i for i in ingredients
+                     if any(re.search(r"\b" + re.escape(word) + r"\b", subject)
+                            for word in dish_words(i["name"]).split())]
+        parts.append("\n".join(f"- {i['name']}: {i['quantity']}" for i in (requested or ingredients)))
+    if re.search(r"\b(steps?|instructions?|method|how (?:do i |to |can i )?(?:prepare|make|cook))\b", q):
+        full, _ = follow_up("steps", context, {selected: recipe})
+        parts.append(full.split("**Steps**\n", 1)[1])
+    if not parts and SERVINGS.search(q):
+        parts.append("\n".join(f"- {i['name']}: {i['quantity']}" for i in ingredients))
+    if not parts and (q == dish_words(name.split("(")[0]) or re.search(r"\b(about|details|information|describe|what is)\b", q)):
+        parts.append(summary)
+    if not parts:
+        fallback = (intro + "\n\n" + summary + "\n\nThe recipe does not list further details for that question.")
+        answer, provider = model.answer(question, [dish], history, fallback)
+        return answer, context, [dish], provider
+    return intro + "\n\n" + "\n\n".join(parts), context, [dish], "local"
+
+
 def follow_up(question, memory, catalog):
     """Return (answer, updated memory), or None for a new retrieval."""
     q = question.lower().strip().rstrip("?.!")

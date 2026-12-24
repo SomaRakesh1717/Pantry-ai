@@ -18,7 +18,7 @@ from typing import Annotated
 
 from .purchases import purchase_details
 from .cooking import cook_plan, remaining_stock, receipt_key, PantryChanged
-from .chat_context import follow_up, new_list
+from .chat_context import dish_answer, follow_up, new_list
 from .pantry_match import match_recipe, rank_key, shortage_summary
 
 from fastapi import Depends, FastAPI, HTTPException, Request, Response
@@ -30,6 +30,7 @@ from pgvector.sqlalchemy import Vector
 from pydantic import BaseModel, ConfigDict, Field
 from pydantic_settings import BaseSettings, SettingsConfigDict
 from sqlalchemy import Boolean, Date, DateTime, ForeignKey, Index, Integer, String, Text, create_engine, select, text
+from sqlalchemy.dialects.postgresql import insert
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column, relationship, sessionmaker
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -103,6 +104,17 @@ class PantryItem(Base):
     location: Mapped[str] = mapped_column(String(50), default="Pantry")
     expiry_date: Mapped[date | None] = mapped_column(Date, nullable=True)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=lambda: datetime.now(timezone.utc))
+
+
+class SavedRecipe(Base):
+    __tablename__ = "saved_recipes"
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), primary_key=True)
+    recipe_id: Mapped[int] = mapped_column(ForeignKey("recipes.id", ondelete="CASCADE"), primary_key=True)
+
+
+class BookmarkInput(BaseModel):
+    recipeId: int
+    saved: bool
 
 
 class ShoppingItem(Base):
@@ -495,9 +507,13 @@ def chat(body: ChatInput, request: Request, user_id: CurrentUser):
         saved = db.get(ChatContext, user_id)
         memory = json.loads(saved.payload) if saved else {}
         catalog = {row.id: recipe_out(row) for row in db.scalars(select(Recipe))}
-        reply = follow_up(body.message, memory, catalog)
+        specific = dish_answer(body.message, memory, catalog, pantry, chat_model, [{"role": row.role, "content": row.content} for row in history])
+        reply = None if specific else follow_up(body.message, memory, catalog)
         db.add(ChatMessage(user_id=user_id, role="user", content=body.message))
-        if reply is not None:
+        if specific:
+            answer, memory, candidates, provider = specific
+            source = "recipe-catalog"
+        elif reply is not None:
             answer, memory = reply
             candidates, source, provider = [], "conversation", "local"
         else:
@@ -516,6 +532,24 @@ def chat(body: ChatInput, request: Request, user_id: CurrentUser):
         db.merge(ChatContext(user_id=user_id, payload=json.dumps(memory)))
         db.add(ChatMessage(user_id=user_id, role="assistant", content=answer))
     return {"answer": answer, "recipes": candidates, "retrieval": source, "replyProvider": provider}
+
+
+@app.get("/api/saved-recipes")
+def saved_recipes(user_id: CurrentUser):
+    with Session() as db:
+        return list(db.scalars(select(SavedRecipe.recipe_id).where(SavedRecipe.user_id == user_id)))
+
+
+@app.post("/api/saved-recipes")
+def set_bookmark(body: BookmarkInput, user_id: CurrentUser):
+    with Session.begin() as db:
+        if not db.scalar(select(Recipe.id).where(Recipe.id == body.recipeId)):
+            raise HTTPException(404, "Recipe not found.")
+        if body.saved:
+            db.execute(insert(SavedRecipe).values(user_id=user_id, recipe_id=body.recipeId).on_conflict_do_nothing())
+        else:
+            db.query(SavedRecipe).filter_by(user_id=user_id, recipe_id=body.recipeId).delete()
+    return {"saved": body.saved}
 
 
 @app.get("/api/shopping-list")
