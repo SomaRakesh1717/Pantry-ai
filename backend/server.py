@@ -4,12 +4,14 @@ if __package__:
     from .purchases import purchase_details
     from .cooking import cook_plan, remaining_stock, receipt_key, PantryChanged
     from .gemini_chat import DEFAULT_MODEL, GeminiChat
+    from .meal_planner import meal_plan_reply, plan_totals, shopping_additions
     from .chat_context import dish_answer, follow_up, new_list
     from .pantry_match import match_recipe, rank_key, shortage_summary
 else:
     from purchases import purchase_details
     from cooking import cook_plan, remaining_stock, receipt_key, PantryChanged
     from gemini_chat import DEFAULT_MODEL, GeminiChat
+    from meal_planner import meal_plan_reply, plan_totals, shopping_additions
     from chat_context import dish_answer, follow_up, new_list
     from pantry_match import match_recipe, rank_key, shortage_summary
 
@@ -101,6 +103,7 @@ def init_db():
           checked INTEGER NOT NULL DEFAULT 0, created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
         );
         CREATE TABLE IF NOT EXISTS cooked_meals (request_id TEXT PRIMARY KEY, payload TEXT NOT NULL);
+        CREATE TABLE IF NOT EXISTS added_plans (message_id INTEGER PRIMARY KEY REFERENCES chat_messages(id) ON DELETE CASCADE);
         CREATE TABLE IF NOT EXISTS chat_context (id INTEGER PRIMARY KEY, payload TEXT NOT NULL);
         CREATE TABLE IF NOT EXISTS chat_messages (
           id INTEGER PRIMARY KEY AUTOINCREMENT, role TEXT NOT NULL, content TEXT NOT NULL,
@@ -245,7 +248,7 @@ class Handler(SimpleHTTPRequestHandler):
                     return send_json(self, {"ok": True, "recipes": db.execute("SELECT COUNT(*) FROM recipes").fetchone()[0],
                         "aiMode": "gemini" if current_chat().key else "local", "vectorStore": "sqlite"})
                 if path == "/api/chat/history":
-                    recent = db.execute("SELECT role, content FROM chat_messages ORDER BY id DESC LIMIT 30").fetchall()
+                    recent = db.execute("SELECT id, role, content, EXISTS(SELECT 1 FROM added_plans WHERE message_id=chat_messages.id) AS planAdded FROM chat_messages ORDER BY id DESC LIMIT 30").fetchall()
                     return send_json(self, [dict(row) for row in reversed(recent)])
                 if path == "/api/pantry":
                     return send_json(self, pantry_rows(db))
@@ -330,7 +333,7 @@ class Handler(SimpleHTTPRequestHandler):
                     saved = db.execute("SELECT payload FROM chat_context WHERE id=1").fetchone()
                     memory = json.loads(saved[0]) if saved else {}
                     catalog = {row["id"]: parse_recipe(row) for row in db.execute("SELECT * FROM recipes")}
-                    specific = dish_answer(question, memory, catalog, pantry, current_chat(), history)
+                    specific = meal_plan_reply(question, memory, catalog, pantry) or dish_answer(question, memory, catalog, pantry, current_chat(), history)
                     reply = None if specific else follow_up(question, memory, catalog)
                     if specific:
                         answer, memory, candidates, provider = specific
@@ -344,9 +347,22 @@ class Handler(SimpleHTTPRequestHandler):
                         answer, provider = current_chat().answer(question, candidates, history, local_answer(question, candidates, pantry))
                     db.execute("INSERT OR REPLACE INTO chat_context VALUES(1,?)", (json.dumps(memory),))
                     db.execute("INSERT INTO chat_messages(role,content) VALUES('user',?)", (question,))
-                    db.execute("INSERT INTO chat_messages(role,content) VALUES('assistant',?)", (answer,))
+                    message_id = db.execute("INSERT INTO chat_messages(role,content) VALUES('assistant',?)", (answer,)).lastrowid
                     db.commit()
-                    return send_json(self, {"answer": answer, "recipes": candidates, "retrieval": source, "replyProvider": provider})
+                    return send_json(self, {"id": message_id, "answer": answer, "recipes": candidates, "retrieval": source, "replyProvider": provider})
+                plan = re.fullmatch(r"/api/shopping-list/plan/(\d+)", path)
+                if plan:
+                    ident = int(plan[1])
+                    db.execute("BEGIN IMMEDIATE")
+                    msg = db.execute("SELECT content FROM chat_messages WHERE id=? AND role='assistant'", (ident,)).fetchone()
+                    totals = plan_totals(msg[0]) if msg else []
+                    if not totals:
+                        return send_json(self, {"error": "No shopping total for this plan."}, 404)
+                    if db.execute("INSERT OR IGNORE INTO added_plans VALUES (?)", (ident,)).rowcount:
+                        rows = shopping_additions(totals, db.execute("SELECT name,quantity FROM shopping WHERE checked=0"))
+                        db.executemany("INSERT INTO shopping(name,quantity) VALUES (?,?)", rows)
+                    db.commit()
+                    return send_json(self, {"planAdded": True})
                 purchase = re.fullmatch(r"/api/shopping-list/(\d+)/purchase", path)
                 if purchase:
                     ident = int(purchase[1])

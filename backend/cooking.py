@@ -25,12 +25,12 @@ def display_amount(value):
     return str(value)
 
 
-def cook_plan(recipe, pantry, servings):
+def cook_plan(recipe, pantry, servings, today=None):
     if type(servings) is not int or not 1 <= servings <= 100:
         raise ValueError("Choose 1 to 100 whole servings.")
     ratio = Fraction(servings, recipe["servings"])
     ingredients = [dict(i, quantity=scaled_quantity(i["quantity"], ratio)) for i in recipe["ingredients"]]
-    today = date.today()
+    today = today or date.today()
     checked = match_recipe(dict(recipe, ingredients=ingredients), pantry, today)["checks"]
     lots = sorted((p for p in pantry if eligible(p, today)),
                   key=lambda p: (p.get("expiry_date") or "9999-12-31", p["id"]))

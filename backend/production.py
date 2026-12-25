@@ -18,6 +18,7 @@ from typing import Annotated
 
 from .purchases import purchase_details
 from .cooking import cook_plan, remaining_stock, receipt_key, PantryChanged
+from .meal_planner import meal_plan_reply, plan_totals, shopping_additions
 from .chat_context import dish_answer, follow_up, new_list
 from .pantry_match import match_recipe, rank_key, shortage_summary
 
@@ -132,6 +133,11 @@ class CookedMeal(Base):
     user_id: Mapped[int] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), primary_key=True)
     request_id: Mapped[str] = mapped_column(String(36), primary_key=True)
     payload: Mapped[str] = mapped_column(Text)
+
+
+class AddedPlan(Base):
+    __tablename__ = "added_plans"
+    message_id: Mapped[int] = mapped_column(ForeignKey("chat_messages.id", ondelete="CASCADE"), primary_key=True)
 
 
 class ChatContext(Base):
@@ -494,7 +500,8 @@ def chat_history(user_id: CurrentUser):
     with Session() as db:
         rows = db.scalars(select(ChatMessage).where(ChatMessage.user_id == user_id)
                           .order_by(ChatMessage.id.desc()).limit(30)).all()
-        return [{"role": row.role, "content": row.content} for row in reversed(rows)]
+        added = set(db.scalars(select(AddedPlan.message_id).where(AddedPlan.message_id.in_([r.id for r in rows]))))
+        return [{"id": row.id, "role": row.role, "content": row.content, "planAdded": row.id in added} for row in reversed(rows)]
 
 
 @app.post("/api/chat")
@@ -507,7 +514,7 @@ def chat(body: ChatInput, request: Request, user_id: CurrentUser):
         saved = db.get(ChatContext, user_id)
         memory = json.loads(saved.payload) if saved else {}
         catalog = {row.id: recipe_out(row) for row in db.scalars(select(Recipe))}
-        specific = dish_answer(body.message, memory, catalog, pantry, chat_model, [{"role": row.role, "content": row.content} for row in history])
+        specific = meal_plan_reply(body.message, memory, catalog, pantry) or dish_answer(body.message, memory, catalog, pantry, chat_model, [{"role": row.role, "content": row.content} for row in history])
         reply = None if specific else follow_up(body.message, memory, catalog)
         db.add(ChatMessage(user_id=user_id, role="user", content=body.message))
         if specific:
@@ -530,8 +537,10 @@ def chat(body: ChatInput, request: Request, user_id: CurrentUser):
             turns = [{"role": row.role, "content": row.content} for row in history]
             answer, provider = chat_model.answer(body.message, candidates, turns, fallback)
         db.merge(ChatContext(user_id=user_id, payload=json.dumps(memory)))
-        db.add(ChatMessage(user_id=user_id, role="assistant", content=answer))
-    return {"answer": answer, "recipes": candidates, "retrieval": source, "replyProvider": provider}
+        message = ChatMessage(user_id=user_id, role="assistant", content=answer)
+        db.add(message)
+        db.flush()
+    return {"id": message.id, "answer": answer, "recipes": candidates, "retrieval": source, "replyProvider": provider}
 
 
 @app.get("/api/saved-recipes")
@@ -550,6 +559,24 @@ def set_bookmark(body: BookmarkInput, user_id: CurrentUser):
         else:
             db.query(SavedRecipe).filter_by(user_id=user_id, recipe_id=body.recipeId).delete()
     return {"saved": body.saved}
+
+
+@app.post("/api/shopping-list/plan/{message_id}")
+def add_plan(message_id: int, user_id: CurrentUser):
+    with Session.begin() as db:
+        db.execute(select(User.id).where(User.id == user_id).with_for_update())
+        content = db.scalar(select(ChatMessage.content).where(ChatMessage.id == message_id,
+                            ChatMessage.user_id == user_id, ChatMessage.role == "assistant"))
+        totals = plan_totals(content) if content else []
+        if not totals:
+            raise HTTPException(404, "No shopping total for this plan.")
+        if not db.get(AddedPlan, message_id):
+            pending = db.execute(select(ShoppingItem.name, ShoppingItem.quantity).where(
+                ShoppingItem.user_id == user_id, ShoppingItem.checked.is_(False)))
+            for name, quantity in shopping_additions(totals, pending):
+                db.add(ShoppingItem(user_id=user_id, name=name, quantity=quantity))
+            db.add(AddedPlan(message_id=message_id))
+    return {"planAdded": True}
 
 
 @app.get("/api/shopping-list")

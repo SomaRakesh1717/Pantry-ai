@@ -7,3 +7,14 @@
 .cook-actions{flex-wrap:wrap}.cook-ingredients li{line-height:1.5}.cook-ingredients small{display:block;color:var(--muted)}.cook-lot{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;margin:5px 0}.cook-lot input{width:6em;padding:5px;border:1px solid var(--line);border-radius:6px}.modal button:disabled{opacity:.55;cursor:default}
 
 .reply-provider{display:block;color:var(--muted);font-size:.8em;margin-bottom:4px}
+
+.shopping-aisle + .shopping-aisle { margin-top: 1.25rem; }
+.shopping-aisle h3 { margin: 0 0 .35rem; font-size: 1rem; }
+
+#expiry-reminders { padding:0; margin:auto; width:min(28rem,92vw); max-height:80vh; overflow:auto; border:1px solid #e5ddd5; border-radius:16px; color:inherit; background:#fff; }
+#expiry-reminders::backdrop { background:rgba(35,31,30,.35); }
+.reminder-list { margin:0; padding:0; list-style:none; }
+.reminder-list li { display:flex; justify-content:space-between; gap:1rem; padding:.65rem 0; }
+.reminder-list li + li { border-top:1px solid #eee8e2; }
+.reminder-list li > span { text-align:right; }
+.reminder-list small { display:block; color:#625952; }

@@ -28,12 +28,16 @@
   </aside>
 
   <main class="main-shell">
-    <header class="topbar"><button class="mobile-menu icon-button" id="menu-toggle" aria-label="Toggle menu"><span class="material-symbols-outlined">menu</span></button><div class="breadcrumbs"><span>Kitchen</span><span class="material-symbols-outlined">chevron_right</span><strong id="breadcrumb">Overview</strong></div><div class="top-actions"><span class="today-label" id="today-label"></span><button class="icon-button notification" title="Expiry reminders"><span class="material-symbols-outlined">notifications</span><i></i></button><div class="avatar mini">R</div></div></header>
+    <header class="topbar"><button class="mobile-menu icon-button" id="menu-toggle" aria-label="Toggle menu"><span class="material-symbols-outlined">menu</span></button><div class="breadcrumbs"><span>Kitchen</span><span class="material-symbols-outlined">chevron_right</span><strong id="breadcrumb">Overview</strong></div><div class="top-actions"><span class="today-label" id="today-label"></span><button type="button" id="expiry-bell" class="icon-button notification" title="Expiry reminders" aria-label="Expiry reminders" aria-haspopup="dialog" aria-controls="expiry-reminders"><span class="material-symbols-outlined">notifications</span><i hidden></i></button><div class="avatar mini">R</div></div></header>
     <div class="page-content" id="page-content"></div>
   </main>
+  <dialog id="expiry-reminders" aria-labelledby="reminder-title">
+    <div class="modal-header"><h2 id="reminder-title">Expiring soon</h2><form method="dialog"><button class="icon-button" aria-label="Close notifications" autofocus>×</button></form></div>
+    <div class="modal-body" id="reminder-items"></div>
+  </dialog>
   <div id="modal-root"></div>
   <div id="toast-root" aria-live="polite"></div>
-  <script src="/app.js?v=shopping-units-1" defer></script>
+  <script src="/app.js?v=meal-plan-shopping-1" defer></script>
   <script src="/stitch-overrides.js" defer></script>
 </body>
 </html>

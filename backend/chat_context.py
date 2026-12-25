@@ -184,7 +184,7 @@ def follow_up(question, memory, catalog):
                 {**memory, "awaitChoice": True, "requestedServings": servings})
     same = selected["id"] == memory.get("selected")
     base = selected["servings"]
-    current = memory.get("servings", base) if same else base
+    current = memory.get("servings", base) if same else memory.get("planServings", base) if selected["id"] in memory.get("ids", []) else base
     servings = servings or memory.get("requestedServings")
     if servings is None and resize:
         if "double" in q:
@@ -207,7 +207,7 @@ def follow_up(question, memory, catalog):
         instructions.append(f"{n}. {step}")
     answer = (f"**{selected['name']} · {servings} serving{'s' if servings != 1 else ''}**\n\n"
               + "\n".join(ingredients) + "\n\n**Steps**\n" + "\n".join(instructions))
-    return answer, {"ids": memory.get("ids", []), "selected": selected["id"], "servings": servings}
+    return answer, {**({"planServings": memory["planServings"]} if "planServings" in memory else {}), "ids": memory.get("ids", []), "selected": selected["id"], "servings": servings}
 
 
 def menu(recipes):
