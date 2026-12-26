@@ -158,7 +158,52 @@ function shoppingByAisle(items) {
   ).join("");
 }
 
-function renderShopping(){const open=state.shopping.filter(x=>!x.checked),done=state.shopping.filter(x=>x.checked);return `<div class="page-head"><div><div class="eyebrow">YOUR NEXT MARKET RUN</div><h1 class="page-title">Shopping list</h1><p class="subtitle">Your shopping items are grouped by grocery aisle.</p></div><button class="btn btn-primary" data-action="add-shopping"><span class="material-symbols-outlined">add</span>Add an item</button></div><section class="panel"><div class="panel-head"><h2 class="panel-title">To pick up</h2><span class="tag">${open.length} items</span></div>${open.length?shoppingByAisle(open):`<div class="empty-state"><span class="material-symbols-outlined">done_all</span><h3>All caught up</h3><p>Add recipe ingredients or jot down something for the market.</p><button class="btn btn-quiet btn-sm" data-action="add-shopping"><span class="material-symbols-outlined">add</span>Add item</button></div>`}${done.length?`<div class="section-head"><h2 style="font-size:16px">Picked up</h2><button class="text-link" data-action="clear-done">Clear completed</button></div>${done.map(shoppingRow).join("")}`:""}</section>`}
+function openInstamartList() {
+  const items = state.shopping.filter(item => !item.checked);
+  if (!items.length) return;
+  const dialog = $("#instamart-dialog");
+  const choices = $("#instamart-items");
+  const status = $("#instamart-status");
+  const next = $("#instamart-next");
+  const list = $("#instamart-list");
+  choices.innerHTML = items.map((item, index) =>
+    `<label class="instamart-item"><input type="checkbox" value="${index}" checked>
+      <span>${esc(item.name)}</span><strong>${esc(item.quantity)}</strong></label>`).join("");
+  const selected = () => Array.from(choices.querySelectorAll("input:checked"), input => items[Number(input.value)]);
+  function updateCount() {
+    const count = selected().length;
+    next.disabled = count === 0;
+    status.textContent = `${count} of ${items.length} selected`;
+  }
+  function showReview(review) {
+    $("#instamart-choices").hidden = review;
+    $("#instamart-selection-actions").hidden = review;
+    $("#instamart-review").hidden = !review;
+    $("#instamart-review-actions").hidden = !review;
+    updateCount();
+  }
+  choices.onchange = updateCount;
+  next.onclick = () => {
+    list.value = selected().map(item => `${item.name} — ${item.quantity}`).join("\n");
+    showReview(true);
+    $("#instamart-copy").focus();
+  };
+  $("#instamart-back").onclick = () => { showReview(false); next.focus(); };
+  $("#instamart-copy").onclick = async () => {
+    try {
+      await navigator.clipboard.writeText(list.value);
+      status.textContent = "List copied. Open Instamart when ready.";
+    } catch {
+      list.focus();
+      list.select();
+      status.textContent = "Copy the selected text using your device’s Copy command.";
+    }
+  };
+  showReview(false);
+  dialog.showModal();
+}
+
+function renderShopping(){const open=state.shopping.filter(x=>!x.checked),done=state.shopping.filter(x=>x.checked);return `<div class="page-head"><div><div class="eyebrow">YOUR NEXT MARKET RUN</div><h1 class="page-title">Shopping list</h1><p class="subtitle">Your shopping items are grouped by grocery aisle.</p></div><div class="head-actions"><button class="btn btn-quiet" data-action="instamart" ${open.length ? "" : "disabled"}>Shop with Instamart</button><button class="btn btn-primary" data-action="add-shopping"><span class="material-symbols-outlined">add</span>Add an item</button></div></div><section class="panel"><div class="panel-head"><h2 class="panel-title">To pick up</h2><span class="tag">${open.length} items</span></div>${open.length?shoppingByAisle(open):`<div class="empty-state"><span class="material-symbols-outlined">done_all</span><h3>All caught up</h3><p>Add recipe ingredients or jot down something for the market.</p><button class="btn btn-quiet btn-sm" data-action="add-shopping"><span class="material-symbols-outlined">add</span>Add item</button></div>`}${done.length?`<div class="section-head"><h2 style="font-size:16px">Picked up</h2><button class="text-link" data-action="clear-done">Clear completed</button></div>${done.map(shoppingRow).join("")}`:""}</section>`}
 function shoppingRow(item) {
   const purchase = item.checked ? "" : `<button type="button" class="btn btn-quiet btn-sm"
     data-action="toggle-shopping" data-id="${item.id}" aria-haspopup="dialog">Mark purchased</button>`;
@@ -475,7 +520,7 @@ async function handleClick(event){const page=event.target.closest("[data-page]")
       toast("Meal plan added to shopping list");
     } finally { target.disabled=false; }
     return;
-  }if(action==="bookmark")return await toggleBookmark(target,id);if(action==="auth-switch")return renderAuth(target.dataset.signup==="true");if(action==="logout"){await api("/api/auth/logout",{method:"POST",body:"{}"});return renderAuth()}if(action==="add-ingredient")return openIngredientModal();if(action==="edit-ingredient")return openIngredientModal(state.pantry.find(x=>x.id===id));if(action==="close-modal"){if(target===event.target||target.tagName==="BUTTON")closeModal();return}if(action==="recipe-detail")return recipeModal(id);if(action==="cook-recipe")return openCookModal(id);if(action==="add-shopping")return openShoppingModal();if(action==="delete-pantry"){if(confirm("Remove this ingredient from your pantry?")){await api(`/api/pantry/${id}`,{method:"DELETE"});await loadData();renderPage();toast("Ingredient removed")}return}if(action==="use-one"){const item=state.pantry.find(x=>x.id===id);if(!item)return;const quantity=Math.max(0,Number(item.quantity)-1);if(quantity===0)await api(`/api/pantry/${id}`,{method:"DELETE"});else await api(`/api/pantry/${id}`,{method:"PATCH",body:JSON.stringify({name:item.name, quantity, unit:item.unit, location:item.location, expiryDate:item.expiry_date})});await loadData();renderPage();toast(quantity?"Pantry quantity updated":"Ingredient used up");return}if(action==="delete-shopping"){await api(`/api/shopping-list/${id}`,{method:"DELETE"});await loadData();renderPage();return}if(action==="toggle-shopping"){
+  }if(action==="instamart")return openInstamartList();if(action==="bookmark")return await toggleBookmark(target,id);if(action==="auth-switch")return renderAuth(target.dataset.signup==="true");if(action==="logout"){await api("/api/auth/logout",{method:"POST",body:"{}"});return renderAuth()}if(action==="add-ingredient")return openIngredientModal();if(action==="edit-ingredient")return openIngredientModal(state.pantry.find(x=>x.id===id));if(action==="close-modal"){if(target===event.target||target.tagName==="BUTTON")closeModal();return}if(action==="recipe-detail")return recipeModal(id);if(action==="cook-recipe")return openCookModal(id);if(action==="add-shopping")return openShoppingModal();if(action==="delete-pantry"){if(confirm("Remove this ingredient from your pantry?")){await api(`/api/pantry/${id}`,{method:"DELETE"});await loadData();renderPage();toast("Ingredient removed")}return}if(action==="use-one"){const item=state.pantry.find(x=>x.id===id);if(!item)return;const quantity=Math.max(0,Number(item.quantity)-1);if(quantity===0)await api(`/api/pantry/${id}`,{method:"DELETE"});else await api(`/api/pantry/${id}`,{method:"PATCH",body:JSON.stringify({name:item.name, quantity, unit:item.unit, location:item.location, expiryDate:item.expiry_date})});await loadData();renderPage();toast(quantity?"Pantry quantity updated":"Ingredient used up");return}if(action==="delete-shopping"){await api(`/api/shopping-list/${id}`,{method:"DELETE"});await loadData();renderPage();return}if(action==="toggle-shopping"){
     const item=state.shopping.find(row=>row.id===id);
     if(item && !item.checked){
       if (target.type === "checkbox") target.checked=false;

@@ -35,9 +35,26 @@
     <div class="modal-header"><h2 id="reminder-title">Expiring soon</h2><form method="dialog"><button class="icon-button" aria-label="Close notifications" autofocus>×</button></form></div>
     <div class="modal-body" id="reminder-items"></div>
   </dialog>
+  <dialog id="instamart-dialog" aria-labelledby="instamart-title">
+    <div class="modal-header"><h2 id="instamart-title">Shop with Instamart</h2><form method="dialog"><button class="icon-button" aria-label="Close Instamart list">×</button></form></div>
+    <div class="modal-body">
+      <fieldset id="instamart-choices"><legend>Select items to shop for</legend><div id="instamart-items"></div></fieldset>
+      <div id="instamart-review" hidden>
+        <label class="field" for="instamart-list">Your selected items<textarea id="instamart-list" rows="5" readonly></textarea></label>
+        <p>Copy your list, then open Instamart. Use its shopping list feature if available, or search for each item. Review pack sizes, prices and quantities in your Instamart cart before checkout.</p>
+      </div>
+      <p id="instamart-status" role="status"></p>
+      <div class="modal-actions" id="instamart-selection-actions"><button class="btn btn-primary" id="instamart-next">Review selected items</button></div>
+      <div id="instamart-review-actions" hidden><div class="modal-actions">
+        <button class="btn btn-quiet" id="instamart-back">Edit selection</button>
+        <button class="btn btn-quiet" id="instamart-copy">Copy list</button>
+        <a class="btn btn-primary" href="https://www.swiggy.com/instamart" target="_blank" rel="noopener noreferrer">Open Instamart ↗</a>
+      </div></div>
+    </div>
+  </dialog>
   <div id="modal-root"></div>
   <div id="toast-root" aria-live="polite"></div>
-  <script src="/app.js?v=meal-plan-shopping-1" defer></script>
+  <script src="/app.js?v=instamart-list-1" defer></script>
   <script src="/stitch-overrides.js" defer></script>
 </body>
 </html>
